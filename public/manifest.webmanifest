@@ -1,0 +1,26 @@
+{
+  "name": "GsmUnlock247",
+  "short_name": "GsmUnlock247",
+  "id": "./",
+  "description": "IMEI & Serial checker and unlocking client connected to GsmUnlock247.com with live user-group pricing and credit balance sync.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08080e",
+  "theme_color": "#08080e",
+  "icons": [
+    {
+      "src": "./assets/icon-circle-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-circle-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

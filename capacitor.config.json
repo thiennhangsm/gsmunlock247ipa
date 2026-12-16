@@ -1,0 +1,25 @@
+{
+  "appId": "com.gsmunlock247.app",
+  "appName": "GsmUnlock247",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "iosScheme": "capacitor",
+    "androidScheme": "https",
+    "allowNavigation": [
+      "gsmunlock247.com",
+      "*.gsmunlock247.com"
+    ]
+  },
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

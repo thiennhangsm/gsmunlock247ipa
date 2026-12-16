@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta id="themeMeta" name="theme-color" content="#09090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GsmUnlock247">
+<title>GsmUnlock247</title>
+<link rel="manifest" href="./manifest.webmanifest?v=4">
+<link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-circle-192.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./css/app.css?v=27">
+</head>
+<body>
+<div id="frame">
+  <!-- 0. Splash -->
+  <section class="screen on" id="splash">
+    <div class="center">
+      <div class="splash-aura">
+        <div class="mark mark-circle" id="splashMark"></div>
+      </div>
+      <h2 class="splash-title">GsmUnlock<span class="brand-accent">247</span></h2>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
+      <div class="kicker" id="splashKicker"><b>◆</b> GSMUNLOCK247 · COMPANION</div>
+      <p class="muted boot-line" id="bootLine"><i class="pulse-dot"></i> Checking saved session...</p>
+    </div>
+  </section>
+
+  <!-- 1. Account Sign-In -->
+  <section class="screen" id="auth">
+    <div class="top">
+      <button type="button" class="icon-btn menu-btn" id="authMenuBtn" aria-label="Open menu"></button>
+      <span class="top-cam-spacer" aria-hidden="true"></span>
+      <div class="top-right-group">
+        <button type="button" class="lang-chip-btn" id="authLangBtn" aria-label="Switch language (EN / VI)"></button>
+        <button type="button" class="icon-btn" id="authThemeBtn" aria-label="Appearance"></button>
+      </div>
+    </div>
+    <div class="auth-main">
+      <div class="hero auth-hero">
+        <div class="hero-aura">
+          <div class="mark mark-circle" id="authMark"></div>
+        </div>
+        <h1>GsmUnlock<span class="brand-accent">247</span></h1>
+        <p class="muted auth-sub" id="authSub">Sign in with your GsmUnlock247 account</p>
+      </div>
+
+      <div class="panel auth-panel">
+        <div class="seg auth-seg" id="authModeSeg">
+          <span class="seg-thumb"></span>
+          <button type="button" id="authModeLoginBtn" class="on">Sign In</button>
+          <button type="button" id="authModeRegBtn">Register</button>
+        </div>
+
+        <div id="authLoginPane">
+          <label class="auth-label" id="authUserLabel" for="authUser">Username</label>
+          <div class="field auth-field">
+            <span class="field-lead" id="authUserIco" aria-hidden="true"></span>
+            <input id="authUser" placeholder="Please enter username" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </div>
+
+          <label class="auth-label" id="authPassLabel" for="authPass" style="margin-top:10px">Password</label>
+          <div class="field auth-field">
+            <span class="field-lead" id="authPassIco" aria-hidden="true"></span>
+            <input id="authPass" type="password" placeholder="Please enter password" autocomplete="current-password">
+            <button type="button" id="toggleAuthPass" aria-label="Show password"></button>
+          </div>
+
+          <div id="authOtpWrap" hidden style="margin-top:10px">
+            <label class="auth-label" id="authOtpLabel" for="authOtp">2FA Authenticator Code</label>
+            <div class="field auth-field">
+              <span class="field-lead" id="authOtpIco" aria-hidden="true"></span>
+              <input id="authOtp" placeholder="6-digit OTP code" inputmode="numeric" maxlength="10">
+            </div>
+          </div>
+        </div>
+
+        <div id="authRegPane" hidden>
+          <div id="regFieldsStep">
+            <label class="auth-label" id="regUserLabel" for="regUser">Username</label>
+            <div class="field auth-field">
+              <span class="field-lead" id="regUserIco" aria-hidden="true"></span>
+              <input id="regUser" placeholder="Please enter username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32">
+            </div>
+
+            <label class="auth-label" id="regEmailLabel" for="regEmail" style="margin-top:9px">Email</label>
+            <div class="field auth-field">
+              <span class="field-lead" id="regEmailIco" aria-hidden="true"></span>
+              <input id="regEmail" type="email" placeholder="Email address" autocomplete="email" autocapitalize="none" spellcheck="false">
+            </div>
+
+            <label class="auth-label" id="regPassLabel" for="regPass" style="margin-top:9px">Password</label>
+            <div class="field auth-field">
+              <span class="field-lead" id="regPassIco" aria-hidden="true"></span>
+              <input id="regPass" type="password" placeholder="Please enter password" autocomplete="new-password">
+              <button type="button" id="toggleRegPass" aria-label="Show password"></button>
+            </div>
+          </div>
+
+          <div id="regOtpStep" hidden>
+            <div class="reg-otp-note">
+              <small id="regOtpTarget">Verification code sent</small>
+              <div class="reg-otp-actions">
+                <button type="button" class="link-btn mini-link-btn" id="regResendBtn">Resend</button>
+                <button type="button" class="link-btn mini-link-btn" id="regEditEmailBtn">Edit</button>
+              </div>
+            </div>
+            <label class="auth-label" id="regOtpLabel" for="regOtp">Email Verification Code</label>
+            <div class="field auth-field">
+              <span class="field-lead" id="regOtpIco" aria-hidden="true"></span>
+              <input id="regOtp" placeholder="Enter OTP code from email" autocapitalize="characters" spellcheck="false" maxlength="16">
+            </div>
+          </div>
+        </div>
+
+        <p class="auth-msg" id="authMsg" role="alert"></p>
+
+        <button type="button" class="go ready" id="authSubmit">Login Dashboard</button>
+
+        <button type="button" class="faceid-btn" id="authFaceIdBtn">
+          <span class="faceid-ico" id="authFaceIdIco" aria-hidden="true"></span>
+          <span id="authFaceIdLabel">Sign In with Face ID</span>
+        </button>
+
+        <div class="auth-links">
+          <button type="button" class="link-btn" id="authLocalToolBtn">IMEI Utility</button>
+          <span>·</span>
+          <button type="button" class="link-btn" id="authPrivacyBtn">Privacy</button>
+          <span>·</span>
+          <button type="button" class="link-btn" id="authTermsBtn">Terms</button>
+          <span id="authInstallSep" hidden>·</span>
+          <button type="button" class="link-btn" id="authInstallBtn" hidden>Instant App</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional Product Guide Carousel -->
+  <section class="screen" id="onboard" tabindex="0">
+    <div class="top">
+      <span class="top-cam-spacer" aria-hidden="true"></span>
+      <span class="top-cam-spacer" aria-hidden="true"></span>
+      <button type="button" class="chip chip-btn mini-top-btn" id="skipOnboard">DONE</button>
+    </div>
+    <div class="slide-copy" id="slideCopy"></div>
+    <div class="phone-stage" id="phoneStage">
+      <div class="phone-stack phone-stack-2" id="phoneStack2" aria-hidden="true"></div>
+      <div class="phone-stack phone-stack-1" id="phoneStack1" aria-hidden="true"></div>
+      <div class="phone" id="slidePhone"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <p class="onboard-hint" id="onboardHint">Tap or swipe for next</p>
+  </section>
+
+  <!-- 2. Home: User Group Pricing + Credit Check -->
+  <section class="screen" id="home">
+    <div class="top home-top">
+      <div class="home-brand-pill" id="homeBrandPill">
+        <div class="mark mark-circle sm" id="homeMark"></div>
+        <span class="home-brand-title">GsmUnlock<span class="brand-accent">247</span></span>
+      </div>
+      <div class="home-top-right">
+        <button type="button" class="icon-btn notif-bell-btn" id="homeNotifBtn" aria-label="Notifications" title="Notifications">
+          <span class="notif-bell-ico" id="homeNotifIco" aria-hidden="true"></span>
+          <span class="notif-badge" id="notifBadge" hidden>0</span>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="homeMenuBtn" aria-label="Open menu"></button>
+      </div>
+    </div>
+    <div class="banner" id="banner" role="alert">
+      <span class="banner-ico" id="bannerIco" aria-hidden="true"></span>
+      <span class="banner-text" id="bannerText"></span>
+      <button type="button" class="banner-act" id="bannerAct" hidden>View</button>
+      <button type="button" class="banner-close" id="bannerClose" aria-label="Dismiss"></button>
+    </div>
+    <div class="home-main">
+      <div class="wallet-strip" id="walletStrip" role="button" tabindex="0" aria-label="Account and credit">
+        <span class="avatar-status-wrap">
+          <span class="user-avatar sm" id="homeUserAvatar" aria-hidden="true">U</span>
+          <i class="avatar-online-dot" id="homeOnlineDot" aria-hidden="true"></i>
+        </span>
+        <div class="wallet-meta">
+          <div class="wallet-top-row">
+            <span class="tier-pill" id="tierPill">USER</span>
+            <small class="muted" id="walletUserLabel">@account</small>
+          </div>
+          <div class="credit-val" id="creditVal">$0.00</div>
+        </div>
+        <div class="wallet-actions">
+          <span class="chip mini-pill" id="svcCountPill">0 services</span>
+          <button type="button" class="icon-btn mini" id="refreshWalletBtn" aria-label="Sync prices and balance" title="Sync latest prices & balance"></button>
+        </div>
+      </div>
+
+      <div class="panel" id="homePanel">
+        <div class="panel-head">
+          <span class="kicker" id="homePanelKicker" style="letter-spacing:.11em"><b>◆</b> INPUT</span>
+          <div class="input-mode-seg" id="inputModeSeg" role="tablist" aria-label="Check Mode">
+            <button type="button" class="input-mode-btn on" id="modeSingleBtn" data-mode="single" role="tab" aria-selected="true">Single</button>
+            <button type="button" class="input-mode-btn" id="modeBulkBtn" data-mode="bulk" role="tab" aria-selected="false">Bulk Batch</button>
+          </div>
+          <span class="ready" id="readyPill"><i class="ready-dot"></i> STANDBY</span>
+        </div>
+
+        <div id="svcInputsWrap" class="svc-inputs-wrap"></div>
+        <div id="bulkInputsWrap" class="bulk-inputs-wrap" hidden>
+          <textarea id="bulkImeiInput" class="bulk-imei-textarea" rows="5" spellcheck="false" autocomplete="off" placeholder="1 IMEI / Serial per line"></textarea>
+          <div class="bulk-meta-row">
+            <span class="bulk-count-pill" id="bulkCountPill">0 IMEI · $0.00</span>
+            <div class="bulk-actions">
+              <button type="button" class="bulk-mini-btn" id="bulkPasteBtn">Paste</button>
+              <button type="button" class="bulk-mini-btn" id="bulkClearBtn">Clear</button>
+            </div>
+          </div>
+        </div>
+        <div class="scan-candidates" id="scanCandidatesBar" hidden></div>
+        <p class="id-hint" id="idHint" hidden></p>
+
+        <button type="button" class="svc beam-card" id="openServices">
+          <span class="ico brand-ico" id="svcIco"><img class="brand-logo-img" src="./assets/logo-circle-dark.png" alt="GsmUnlock247"></span>
+          <span class="svc-info"><strong id="svcName">Loading services...</strong><small id="svcBlurb"></small></span>
+          <span class="price" id="svcPrice"><span class="price-tag">$0.00</span><span class="price-sub">CHANGE</span></span>
+        </button>
+
+        <div class="split" id="mediaScanRow">
+          <button type="button" id="camBtn" class="media-btn"></button>
+          <button type="button" id="photoBtn" class="media-btn"></button>
+        </div>
+        <input id="photoFile" class="sr-file-input" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+
+        <p class="cost-notice" id="costNotice"></p>
+        <button type="button" class="go check-cta" id="checkBtn"><span class="go-ico" id="checkBtnIco" aria-hidden="true"></span><span id="checkBtnLabel">Place Order</span></button>
+      </div>
+
+      <div class="home-bottom">
+        <button type="button" class="hist-fab" id="openHistory"><span class="fab-ico" id="histFabIco"></span><span id="openHistoryLabel">Orders</span><span class="hist-badge" id="histFabBadge" hidden>0</span></button>
+        <button type="button" class="hist-fab subtle" id="quickPasteBtn"><span class="fab-ico" id="pasteFabIco"></span><span id="quickPasteLabel">Parse</span></button>
+        <button type="button" class="hist-fab deposit" id="depositBtn"><span class="fab-ico" id="depositFabIco"></span><span id="depositBtnLabel">Add Funds</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Checking Execution & Deduction -->
+  <section class="screen" id="checking">
+    <div class="checking-center">
+      <div class="checking-stack">
+        <div class="checking-top-pill">
+          <span class="pulse-dot checking-dot" aria-hidden="true"></span>
+          <div class="kicker" id="checkingKicker"><b>◆</b> PLACING ORDER</div>
+          <span class="check-elapsed" id="checkElapsed">0.0s</span>
+        </div>
+
+        <div class="particle-stage">
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <canvas id="checkCanvas"></canvas>
+          <div class="particle-core"><div class="mark mark-circle" id="checkMark"></div></div>
+        </div>
+
+        <div class="check-card">
+          <div class="check-card-head">
+            <span class="check-svc-name" id="checkServiceName">Selected Service</span>
+            <span class="check-price-pill" id="checkPricePill">$0.00</span>
+          </div>
+          <div class="check-id-row">
+            <div class="chip id-pill" id="checkId">IMEI</div>
+          </div>
+          <h2 id="checkHeadline" class="check-headline">Validating device</h2>
+          <p class="muted check-subline" id="checkSubline">Submitting order &amp; updating credit</p>
+
+          <div class="check-prog-wrap" id="checkProgWrap" aria-label="Order progress">
+            <div class="check-prog-top">
+              <span class="check-prog-status" id="checkProgLabel">Preparing</span>
+              <span class="check-prog-pct" id="checkPct">0%</span>
+            </div>
+            <div class="check-prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checkProgBar">
+              <span class="check-prog-fill" id="checkProgFill"></span>
+            </div>
+          </div>
+
+          <div class="check-steps" id="checkSteps">
+            <span class="step on" data-step="0" id="stepValidateLabel">Validate</span>
+            <span class="step-track" aria-hidden="true"></span>
+            <span class="step" data-step="1" id="stepProcessLabel">Process</span>
+            <span class="step-track" aria-hidden="true"></span>
+            <span class="step" data-step="2" id="stepReportLabel">Report</span>
+          </div>
+        </div>
+
+        <p class="kicker check-foot" id="checkKind">ORDER · IN PROGRESS</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Result & Receipt -->
+  <section class="screen" id="handoff">
+    <div class="top result-top">
+      <button type="button" class="icon-btn" id="backHome" aria-label="Back"></button>
+      <span class="top-cam-spacer" aria-hidden="true"></span>
+      <button type="button" class="icon-btn" id="shareResultBtn" aria-label="Export or Share" title="Save image / copy"></button>
+    </div>
+    <div class="result-scroll">
+      <div class="result-pill-row">
+        <div class="chip result-svc-chip" id="resultServicePill"><b>◆</b> <span class="chip-text">RESULT</span></div>
+      </div>
+      <div id="resultHero"></div>
+      <div id="resultTxnStrip"></div>
+      <div id="resultVerdict"></div>
+      <div id="resultBody"></div>
+      <div id="resultActions"></div>
+
+      <div class="handoff-box" id="handoffPanel">
+        <div class="handoff-head">
+          <h3 id="handTitle">Report Parser</h3>
+          <p class="muted" id="handCopy"></p>
+        </div>
+        <div class="sample-strip" id="sampleStrip">
+          <span class="group-label" id="sampleStripLabel">SAMPLES</span>
+          <div class="sample-pills" id="samplePills"></div>
+        </div>
+        <textarea class="paste" id="pasteBox" placeholder="Paste raw report text, HTML, or JSON..."></textarea>
+        <div class="handoff-btns" id="handoffBtnsRow">
+          <button type="button" class="ghost" id="pasteClipBtn">Paste Clipboard</button>
+          <button type="button" class="go" id="saveReport">Parse &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Orders / History -->
+  <section class="screen" id="history">
+    <div class="top">
+      <button type="button" class="icon-btn" id="histBack" aria-label="Back"></button>
+      <span class="top-cam-spacer" aria-hidden="true"></span>
+      <button type="button" class="icon-btn" id="syncOrdersBtn" aria-label="Sync orders" title="Sync orders from GsmUnlock247"></button>
+    </div>
+    <div style="padding:8px 18px 0"><h2 id="histTitle" style="margin:0">Order History</h2></div>
+    <div class="seg" id="histSeg">
+      <span class="seg-thumb" id="segThumb"></span>
+      <button type="button" id="tabLiveOrders" class="on">Account Orders</button>
+      <button type="button" id="tabLocalSaved">Saved Cards</button>
+    </div>
+    <div style="padding:0 16px" id="histSearchWrap" hidden>
+      <input class="search" id="histSearch" placeholder="Filter by model, IMEI, order #, or service">
+    </div>
+    <div id="histList"></div>
+  </section>
+
+  <!-- 6. Settings -->
+  <section class="screen" id="settings">
+    <div class="top">
+      <button type="button" class="icon-btn" id="setBack" aria-label="Back"></button>
+      <span class="top-cam-spacer" aria-hidden="true"></span>
+      <span></span>
+    </div>
+    <div class="settings-scroll">
+      <div style="padding:4px 18px 2px">
+        <h2 id="setTitle" style="margin:0">Settings</h2>
+      </div>
+
+      <div class="group-label" id="setGroupAccount">ACCOUNT</div>
+      <button type="button" class="list-card" id="accountCard">
+        <span class="ico blue" id="accIco">U</span>
+        <span><strong id="accTitle">Signed In</strong><br><small class="muted" id="accSub">Group pricing</small></span>
+        <span class="price" id="accBadge">$0.00</span>
+      </button>
+
+      <div class="group-label" id="setGroupLang">LANGUAGE</div>
+      <div id="setLangList"></div>
+
+      <div class="group-label" id="setGroupAppear">APPEARANCE</div>
+      <div id="themeList"></div>
+
+      <div class="group-label" id="setGroupLegal">PRIVACY &amp; LEGAL</div>
+      <div class="list-card">
+        <span class="ico violet" id="faceIdSetIco"></span>
+        <span><strong id="faceIdSetTitle">Face ID Login</strong><br><small class="muted" id="faceIdSetSub">Quick biometric sign-in</small></span>
+        <button type="button" class="switch" id="faceIdSwitch" aria-label="Toggle Face ID login"><i></i></button>
+      </div>
+      <div class="list-card">
+        <span class="ico blue" id="privacySetIco"></span>
+        <span><strong id="privacySetTitle">Privacy lock</strong><br><small class="muted" id="privacySetSub">Blur when inactive</small></span>
+        <button type="button" class="switch on" id="privacySwitch" aria-label="Toggle privacy lock"><i></i></button>
+      </div>
+
+      <button type="button" class="list-card" id="settingsPrivacyBtn">
+        <span class="ico violet" id="legalPrivIco"></span>
+        <span><strong id="settingsPrivacyTitle">Privacy Policy</strong><br><small class="muted" id="settingsPrivacySub">Data &amp; camera usage</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="list-card" id="settingsTermsBtn">
+        <span class="ico amber" id="legalTermsIco"></span>
+        <span><strong id="settingsTermsTitle">Terms of Use</strong><br><small class="muted" id="settingsTermsSub">Authorized ownership checks</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="list-card" id="installAppCard">
+        <span class="install-icon-preview" id="installCardIco"><img src="./assets/icon-circle-192.png" alt="GsmUnlock247"></span>
+        <span><strong id="installCardTitle">Installer Now</strong><br><small class="muted" id="installCardSub">Home screen shortcut</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+
+      <div class="group-label" id="setGroupData">DATA</div>
+      <button type="button" class="list-card" id="clearHist">
+        <span class="ico amber" id="clearSetIco"></span>
+        <span><strong id="clearHistTitle">Clear saved cards</strong><br><small class="muted" id="histCount">0 saved cards</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="list-card" id="exportHistBtn">
+        <span class="ico green" id="exportSetIco"></span>
+        <span><strong id="exportHistTitle">Export JSON</strong><br><small class="muted" id="exportHistSub">Save report archive</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+      <p class="src">GsmUnlock247 · www.gsmunlock247.com</p>
+    </div>
+  </section>
+
+  <!-- Service Picker Sheet -->
+  <div class="sheet" id="sheet">
+    <div class="sheet-card">
+      <div class="grab"></div>
+      <div class="sheet-head"><span class="kicker" id="sheetKicker"><b>◆</b> SERVICES</span><button type="button" class="icon-btn" id="closeSheet" aria-label="Close"></button></div>
+      <div class="sheet-title-row">
+        <h2 id="sheetTitle">Services</h2>
+        <span class="chip mini-pill" id="sheetPricingNote">@account · $0.00</span>
+      </div>
+      <input class="search" id="filter" placeholder="Search services...">
+      <div class="cat-tabs-wrap" id="catTabsWrap">
+        <button type="button" class="cat-nav-btn prev" id="catPrevBtn" aria-label="Scroll groups left" hidden>‹</button>
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Service categories"></div>
+        <button type="button" class="cat-nav-btn next" id="catNextBtn" aria-label="Scroll groups right" hidden>›</button>
+      </div>
+      <div id="catalog"></div>
+    </div>
+  </div>
+
+  <!-- Account Modal (Apple 3.1.1 & 5.1.1 Compliant: No External Payment Links + Account Deletion Option) -->
+  <div class="modal-bg" id="accountModal">
+    <div class="modal acct-modal">
+      <div class="grab"></div>
+      <div class="sheet-head"><span class="kicker" id="accModalKicker"><b>◆</b> ACCOUNT</span><button type="button" class="icon-btn" id="accountClose" aria-label="Close"></button></div>
+      <div class="acct-hero">
+        <div class="user-avatar lg" id="accModalAvatar" aria-hidden="true">U</div>
+        <div class="acct-hero-meta">
+          <h2 class="acct-modal-title" id="accountModalTitle">GsmUnlock247 Account</h2>
+          <p class="acct-hero-sub" id="accModalSub">@account</p>
+        </div>
+      </div>
+
+      <div class="acct-summary-table" id="accSummaryTable">
+        <div class="acct-cell">
+          <span class="acct-cell-lbl" id="accLblUser">Username</span>
+          <b class="acct-cell-val" id="accUser">-</b>
+        </div>
+        <div class="acct-cell">
+          <span class="acct-cell-lbl" id="accLblTier">Tier</span>
+          <b class="acct-cell-val" id="accRole">User</b>
+        </div>
+        <div class="acct-cell">
+          <span class="acct-cell-lbl" id="accLblCredit">Credit</span>
+          <b class="acct-cell-val good" id="accBalance">$0.00</b>
+        </div>
+        <div class="acct-cell">
+          <span class="acct-cell-lbl" id="accLblServices">Services</span>
+          <b class="acct-cell-val" id="accSvcCount">0</b>
+        </div>
+      </div>
+
+      <details class="api-keys-details" id="accApiKeysDetails" open>
+        <summary id="accApiSummary">API Keys · PHP / DHRU</summary>
+        <div class="api-keys-body">
+          <div class="acct-api-list">
+            <div class="acct-api-row" id="accPhpRow">
+              <div class="acct-api-info">
+                <label class="acct-api-lbl" id="accLblPhpKey" for="accPhpKeyInput">PHP API</label>
+                <input class="acct-api-input" id="accPhpKeyInput" type="text" readonly tabindex="-1" aria-readonly="true" placeholder="Auto-synced PHP API key" autocomplete="off" spellcheck="false">
+              </div>
+              <button type="button" class="acct-key-chg-btn" id="accPhpChangeBtn" aria-label="Change PHP API key" title="Change key"></button>
+            </div>
+            <div class="acct-api-row" id="accDhruRow">
+              <div class="acct-api-info">
+                <label class="acct-api-lbl" id="accLblDhruKey" for="accDhruKeyInput">DHRU API</label>
+                <input class="acct-api-input" id="accDhruKeyInput" type="text" readonly tabindex="-1" aria-readonly="true" placeholder="Auto-synced DHRU API key" autocomplete="off" spellcheck="false">
+              </div>
+              <button type="button" class="acct-key-chg-btn" id="accDhruChangeBtn" aria-label="Change DHRU API key" title="Change key"></button>
+            </div>
+          </div>
+          <div class="acct-api-actions" id="accApiActionBar" hidden>
+            <button type="button" class="ghost sm-api-cancel" id="accCancelKeysBtn">Cancel</button>
+            <button type="button" class="go sm-api-save" id="accSaveKeysBtn">Save &amp; Sync</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="acct-actions-row">
+        <button type="button" class="ghost acct-sync-btn" id="accountRefreshBtn">Sync Prices &amp; Credit</button>
+        <button type="button" class="go acct-logout-btn" id="accountLogoutBtn">Sign Out</button>
+      </div>
+      <button type="button" class="ghost danger-ghost acct-del-btn" id="accountDeleteBtn">Delete Account &amp; Data</button>
+    </div>
+  </div>
+
+  <!-- Add Funds / Top-Up Modal -->
+  <div class="modal-bg" id="depositModal">
+    <div class="modal deposit-modal">
+      <div class="grab"></div>
+      <div class="sheet-head">
+        <span class="kicker" id="depKicker"><b>◆</b> ADD FUNDS</span>
+        <button type="button" class="icon-btn" id="depositClose" aria-label="Close"></button>
+      </div>
+      <div class="dep-head-row">
+        <h2 class="dep-title" id="depModalTitle">Top Up Balance</h2>
+        <span class="dep-bal-chip" id="depBalChip">$0.00</span>
+      </div>
+
+      <div id="depositFormView">
+        <div class="dep-sec-lbl" id="depSelectMethodLbl">PAYMENT METHOD</div>
+        <div id="depositGwState" class="dep-loading" hidden></div>
+        <div id="depositGwList" class="dep-gw-list"></div>
+
+        <div id="depositAmountWrap">
+          <div class="dep-sec-row">
+            <label class="dep-sec-lbl" id="depAmountLbl" for="depositAmountInput">AMOUNT (USD)</label>
+            <span class="dep-limit-hint" id="depLimitHint"></span>
+          </div>
+          <div class="dep-presets" id="depositPresets">
+            <button type="button" class="dep-preset" data-amt="5">$5</button>
+            <button type="button" class="dep-preset" data-amt="10">$10</button>
+            <button type="button" class="dep-preset" data-amt="20">$20</button>
+            <button type="button" class="dep-preset" data-amt="50">$50</button>
+            <button type="button" class="dep-preset" data-amt="100">$100</button>
+          </div>
+          <div class="field dep-amt-field">
+            <span class="dep-usd-prefix">$</span>
+            <input type="number" id="depositAmountInput" inputmode="decimal" min="1" step="any" placeholder="Enter USD amount" autocomplete="off">
+          </div>
+          <div class="dep-err" id="depositFormErr" hidden></div>
+          <button type="button" class="go dep-create-btn" id="depositCreateBtn">Create Top-Up Order</button>
+        </div>
+      </div>
+
+      <div id="depositOrderView" hidden>
+        <div class="dep-status-bar" id="depositStatusBar">
+          <span class="dep-status-dot"></span>
+          <span id="depositStatusText">Waiting for payment transfer...</span>
+        </div>
+
+        <div class="dep-qr-card" id="depositQrWrap" hidden>
+          <img id="depositQrImg" alt="Payment QR" loading="eager">
+          <p class="dep-qr-hint" id="depositQrHint"></p>
+        </div>
+
+        <div class="dep-detail-card" id="depositDetailsCard"></div>
+
+        <div class="dep-order-actions">
+          <button type="button" class="go dep-check-btn" id="depositCheckBtn">Check Payment Status</button>
+          <button type="button" class="ghost dep-new-btn" id="depositNewBtn">New Top-Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Deletion Confirmation Modal (Guideline 5.1.1(v) In-App Deletion) -->
+  <div class="modal-bg" id="deleteAccountModal">
+    <div class="modal">
+      <div class="grab"></div>
+      <div class="sheet-head"><span class="kicker" id="delModalKicker"><b>◆</b> ACCOUNT &amp; DATA REMOVAL</span><button type="button" class="icon-btn" id="deleteAccClose" aria-label="Close"></button></div>
+      <h2 id="delModalTitle" style="margin:6px 0">Delete Account &amp; Data</h2>
+      <p class="muted" id="delModalDesc" style="margin-top:0;line-height:1.5">Permanent deletion signs out your session, revokes Face ID keys, erases local saved check cards, and submits account closure inside the app.</p>
+      <label class="auth-label" id="delPassLabel" for="deleteConfirmPass" style="margin-top:6px">Confirm Password</label>
+      <div class="field auth-field">
+        <input id="deleteConfirmPass" type="password" placeholder="Enter password to confirm deletion" autocomplete="current-password">
+      </div>
+      <p class="auth-msg" id="deleteAccMsg" role="alert"></p>
+      <button type="button" class="go danger-btn" id="confirmDeleteAccountBtn" style="margin-top:8px">Delete Account &amp; Erase All Data</button>
+      <button type="button" class="ghost danger-ghost" id="confirmEraseOnlyBtn" style="width:100%;margin-top:8px">Sign Out &amp; Wipe This Device Only</button>
+      <button type="button" class="ghost" id="cancelDeleteBtn" style="width:100%;margin-top:8px">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Offline IMEI & Report Utility Modal (Guideline 2.1 / 4.2 Compliance) -->
+  <div class="modal-bg" id="localToolModal">
+    <div class="modal">
+      <div class="grab"></div>
+      <div class="sheet-head"><span class="kicker" id="localKicker"><b>◆</b> ON-DEVICE UTILITY</span><button type="button" class="icon-btn" id="localToolClose" aria-label="Close"></button></div>
+      <h2 id="localTitle" style="margin:6px 0">Offline IMEI &amp; Serial Validator</h2>
+      <p class="muted" id="localDesc" style="margin-top:0">Verify IMEI Luhn checksum, reporting body (RBI), TAC code, or serial format locally without network calls.</p>
+      <div class="field" style="margin-top:8px">
+        <input id="localToolInput" autocomplete="off" spellcheck="false" placeholder="Enter 15-digit IMEI or Serial" maxlength="20">
+      </div>
+      <div id="localToolResult" class="legal-box" style="margin-top:10px">Enter an IMEI or Serial above to inspect its local checksum and format.</div>
+      <button type="button" class="ghost" id="localToolDoneBtn" style="width:100%;margin-top:10px">Close</button>
+    </div>
+  </div>
+
+  <!-- Privacy Policy & Terms Modal (Guideline 5.1.1 Compliance) -->
+  <div class="modal-bg" id="legalModal">
+    <div class="modal">
+      <div class="grab"></div>
+      <div class="sheet-head"><span class="kicker" id="legalKicker"><b>◆</b> PRIVACY POLICY</span><button type="button" class="icon-btn" id="legalClose" aria-label="Close"></button></div>
+      <h2 id="legalTitle" style="margin:6px 0">Privacy Policy</h2>
+      <div id="legalBody" class="legal-box"></div>
+      <button type="button" class="go ready" id="legalOkBtn" style="margin-top:12px">Close</button>
+    </div>
+  </div>
+
+  <!-- Bulk Batch Result Modal -->
+  <div class="modal-bg" id="bulkResultModal">
+    <div class="modal">
+      <div class="grab"></div>
+      <div class="sheet-head"><span class="kicker" id="bulkModalKicker"><b>◆</b> BULK BATCH</span><button type="button" class="icon-btn" id="bulkResultClose" aria-label="Close"></button></div>
+      <h2 id="bulkResultTitle" style="margin:6px 0 4px;font-size:19px">Bulk Batch Results</h2>
+      <p class="muted" id="bulkResultStats" style="margin:0 0 12px;font-size:12.5px"></p>
+      <div class="bulk-result-list" id="bulkResultList"></div>
+      <div class="split" style="margin-top:12px">
+        <button type="button" class="ghost" id="bulkCopyBtn">Copy Results</button>
+        <button type="button" class="go ready" id="bulkViewOrdersBtn" style="margin-top:0">View Orders</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instant App Modal -->
+  <div class="modal-bg" id="installModal">
+    <div class="modal">
+      <div class="grab"></div>
+      <div class="sheet-head"><span class="kicker" id="installKicker"><b>◆</b> INSTALLER NOW</span><button type="button" class="icon-btn" id="installClose" aria-label="Close"></button></div>
+      <div style="display:flex;align-items:center;gap:14px;margin:10px 0 12px">
+        <img src="./assets/icon-circle-192.png" alt="GsmUnlock247 Circular Icon" style="width:60px;height:60px;border-radius:50%;flex-shrink:0">
+        <div>
+          <h2 id="installModalTitle" style="margin:0 0 2px;font-size:20px;font-weight:800;letter-spacing:-0.03em">GsmUnlock<span class="brand-accent">247</span></h2>
+          <p class="muted" id="installSubBadge" style="margin:0">Install App · Home Screen</p>
+        </div>
+      </div>
+      <p class="muted" id="installGuideCopy" style="line-height:1.6;font-size:13px;white-space:pre-line"></p>
+      <button type="button" class="go ready" id="installNowBtn" hidden style="margin-top:12px">Install Now</button>
+      <a class="go ready" id="installProfileLink" href="./iunlock-service.mobileconfig" hidden style="margin-top:12px;text-decoration:none">Install on iPhone (1-Tap)</a>
+      <button type="button" class="ghost" id="installOkBtn" style="width:100%;margin-top:8px">Got it</button>
+    </div>
+  </div>
+
+  <!-- Notification List Modal -->
+  <div class="modal-bg" id="notifModal">
+    <div class="modal notif-modal">
+      <div class="grab"></div>
+      <div class="modal-head notif-modal-head">
+        <div class="notif-head-title-wrap">
+          <span class="notif-head-ico" id="notifModalHeadIco" aria-hidden="true"></span>
+          <h2 id="notifModalTitle">Notifications</h2>
+        </div>
+        <div class="notif-head-actions">
+          <button type="button" class="link-btn notif-mark-all-btn" id="notifMarkAllBtn">Mark read</button>
+          <button type="button" class="icon-btn notif-modal-close" id="notifModalClose" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="notif-list-body" id="notifListBody">
+        <div class="notif-items" id="notifItems"></div>
+        <div class="notif-empty" id="notifEmpty" hidden>
+          <span class="notif-empty-ico" id="notifEmptyIco" aria-hidden="true"></span>
+          <h3 id="notifEmptyTitle">No notifications yet</h3>
+          <p class="muted" id="notifEmptyDesc">System announcements, promo alerts, and service updates will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="modal-bg" id="infoModal">
+    <div class="modal">
+      <div class="grab"></div>
+      <h2 id="infoTitle" style="margin:4px 0 8px">IMEI or Serial</h2>
+      <p class="muted" id="infoDesc">An IMEI is 15 digits (dial *#06# to view it). A device Serial is printed on packaging or shown in Settings → General → About. Only run checks on devices you own or have explicit owner authorization to inspect.</p>
+      <button type="button" class="go ready" id="infoClose">OK</button>
+    </div>
+  </div>
+
+  <!-- Scanner Overlay -->
+  <div class="scan" id="scanner">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="scan-overlay" aria-hidden="true">
+      <div class="scan-reticle">
+        <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+        <div class="scan-beam"></div>
+      </div>
+      <p class="scan-tip" id="scanTip">Align barcode or *#06# screen inside the frame</p>
+    </div>
+    <div class="scan-actions">
+      <button type="button" class="go ready" id="captureScanBtn">Capture &amp; OCR</button>
+      <button type="button" class="ghost scan-close-btn" id="closeScan">Close camera</button>
+    </div>
+  </div>
+
+  <!-- Slide Navigation Menu Drawer (☰) -->
+  <div class="slide-backdrop" id="slideMenuBg" aria-hidden="true"></div>
+  <aside class="slide-drawer" id="slideMenu" aria-hidden="true" aria-label="Navigation menu">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <div class="mark mark-circle drawer-mark" id="drawerMark"></div>
+        <div class="drawer-brand-txt">
+          <strong>GsmUnlock<span class="brand-accent">247</span></strong>
+          <small id="drawerSubTitle">Official GsmUnlock247 Client</small>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="slideMenuClose" aria-label="Close menu"></button>
+    </div>
+
+    <div class="drawer-scroll">
+      <button type="button" class="drawer-account-card" id="drawerAccountBtn">
+        <span class="drawer-avatar" id="drawerAvatar">iU</span>
+        <span class="drawer-acc-meta">
+          <strong id="drawerAccName">Not signed in</strong>
+          <small id="drawerAccSub">Tap to sign in or view account</small>
+        </span>
+        <span class="drawer-acc-bal" id="drawerAccBal" hidden>$0.00</span>
+      </button>
+
+      <div id="drawerAuthedGroup" hidden>
+        <div class="drawer-label" id="drawerNavLabel">NAVIGATION</div>
+        <div class="drawer-group">
+          <button type="button" class="drawer-item" id="drawerHomeBtn">
+            <span class="drawer-ico blue" id="drawerHomeIco"></span>
+            <span class="drawer-txt"><strong id="drawerHomeTitle">Place Order</strong><small id="drawerHomeSub">IMEI / Serial &amp; Server tools</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="drawer-item" id="drawerServicesBtn">
+            <span class="drawer-ico amber" id="drawerSvcIco"></span>
+            <span class="drawer-txt"><strong id="drawerSvcTitle">Services Catalog</strong><small id="drawerSvcSub">Group pricing &amp; filters</small></span>
+            <span class="drawer-badge" id="drawerSvcCount">0</span>
+          </button>
+          <button type="button" class="drawer-item" id="drawerOrdersBtn">
+            <span class="drawer-ico green" id="drawerOrdersIco"></span>
+            <span class="drawer-txt"><strong id="drawerOrdersTitle">Orders History</strong><small id="drawerOrdersSub">Live &amp; completed checks</small></span>
+            <span class="drawer-badge" id="drawerOrdersCount" hidden>0</span>
+          </button>
+          <button type="button" class="drawer-item" id="drawerSyncBtn">
+            <span class="drawer-ico blue" id="drawerSyncIco"></span>
+            <span class="drawer-txt"><strong id="drawerSyncTitle">Sync Prices &amp; Credit</strong><small id="drawerSyncSub">Refresh live data</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="drawer-item" id="drawerSettingsBtn">
+            <span class="drawer-ico violet" id="drawerSettingsIco"></span>
+            <span class="drawer-txt"><strong id="drawerSettingsTitle">Settings &amp; Face ID</strong><small id="drawerSettingsSub">Biometric, language &amp; theme</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-label" id="drawerToolsLabel">PREFERENCES &amp; TOOLS</div>
+      <div class="drawer-group">
+        <div class="drawer-item drawer-lang-row" role="group" aria-label="Language">
+          <span class="drawer-ico teal" id="drawerLangIco"></span>
+          <span class="drawer-txt"><strong id="drawerLangTitle">Language</strong><small id="drawerLangSub">English · Tiếng Việt</small></span>
+          <div class="lang-seg-pill" id="drawerLangSeg">
+            <button type="button" class="lang-opt on" data-lang="en" aria-pressed="true"><span class="lang-opt-ico" id="drawerFlagEn"></span><span>EN</span></button>
+            <button type="button" class="lang-opt" data-lang="vi" aria-pressed="false"><span class="lang-opt-ico" id="drawerFlagVi"></span><span>VI</span></button>
+          </div>
+        </div>
+        <button type="button" class="drawer-item" id="drawerThemeBtn">
+          <span class="drawer-ico violet" id="drawerThemeIco"></span>
+          <span class="drawer-txt"><strong id="drawerThemeTitle">Appearance</strong><small id="drawerThemeSub">Switch Dark / Light</small></span>
+          <span class="drawer-pill" id="drawerThemePill">Dark</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerUtilityBtn">
+          <span class="drawer-ico blue" id="drawerUtilIco"></span>
+          <span class="drawer-txt"><strong id="drawerUtilityTitle">Place Order</strong><small id="drawerUtilitySub">Submit IMEI, Serial &amp; Server</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerGuideBtn">
+          <span class="drawer-ico amber" id="drawerGuideIco"></span>
+          <span class="drawer-txt"><strong id="drawerGuideTitle">App Guide</strong><small id="drawerGuideSub">Quick walkthrough</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerInstallBtn">
+          <span class="drawer-ico blue" id="drawerInstallIco"></span>
+          <span class="drawer-txt"><strong id="drawerInstallTitle">Installer Now</strong><small id="drawerInstallSub">Add to Home Screen</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerPrivacyBtn">
+          <span class="drawer-ico violet" id="drawerPrivacyIco"></span>
+          <span class="drawer-txt"><strong id="drawerPrivacyTitle">Privacy Policy</strong><small id="drawerPrivacySub">Data &amp; camera security</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerTermsBtn">
+          <span class="drawer-ico amber" id="drawerTermsIco"></span>
+          <span class="drawer-txt"><strong id="drawerTermsTitle">Terms of Use</strong><small id="drawerTermsSub">Authorized checks</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="drawer-logout" id="drawerLogoutBtn" hidden>
+        <span id="drawerLogoutIco"></span>
+        <span id="drawerLogoutLabel">Sign Out</span>
+      </button>
+      <p class="drawer-ver">GsmUnlock247 · www.gsmunlock247.com</p>
+    </div>
+  </aside>
+
+  <div id="privacy"><div><div class="mark mark-circle" id="lockMark"></div><h2>GsmUnlock<span class="brand-accent">247</span></h2><p class="muted" id="privacyVeilCopy">Hidden while you are away.</p></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="./vendor/zxing.min.js"></script>
+<script src="./vendor/tesseract.min.js"></script>
+<script src="./js/i18n.js?v=26"></script>
+<script src="./js/identifier.js"></script>
+<script src="./js/report-parser.js"></script>
+<script src="./js/api-client.js"></script>
+<script src="./js/scanner.js"></script>
+<script src="./js/biometric.js"></script>
+<script src="./js/effects.js"></script>
+<script src="./js/app.js?v=27"></script>
+</body>
+</html>

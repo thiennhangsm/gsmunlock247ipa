@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.ipa
+*.xcarchive
+*.p12
+*.mobileprovision
+*.log
+.DS_Store
+Thumbs.db
