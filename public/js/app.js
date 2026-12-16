@@ -1384,9 +1384,9 @@ function paintAuth() {
   if ($("authLoginPane")) $("authLoginPane").hidden = isReg;
   if ($("authRegPane")) $("authRegPane").hidden = !isReg;
 
-  const hasOtpStep = isReg && !!state.account.regPendingEmail;
-  if ($("regFieldsStep")) $("regFieldsStep").hidden = hasOtpStep;
-  if ($("regOtpStep")) $("regOtpStep").hidden = !hasOtpStep;
+  const hasOtpStep = false;
+  if ($("regFieldsStep")) $("regFieldsStep").hidden = true;
+  if ($("regOtpStep")) $("regOtpStep").hidden = true;
   if ($("regOtpTarget")) {
     $("regOtpTarget").textContent = state.account.regPendingEmail
       ? t("regCodeSentTo", { email: state.account.regPendingEmail })
@@ -1423,6 +1423,15 @@ function setAuthMode(mode) {
 }
 
 async function handleRegisterSubmit() {
+  const regUrl = "https://www.gsmunlock247.com/index.php/register";
+  const w = window.open(regUrl, "_blank", "noopener");
+  if (!w) {
+    window.location.href = regUrl;
+  }
+  return;
+}
+
+async function _legacyHandleRegisterSubmit() {
   const msg = $("authMsg");
   const btn = $("authSubmit");
   msg.className = "auth-msg";
