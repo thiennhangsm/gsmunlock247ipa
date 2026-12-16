@@ -30,18 +30,17 @@ function isAppStoreSafeService(svc) {
 }
 
 function filterServicesForAppStore(services) {
-  const list = Array.isArray(services) ? services : [];
-  return isNativeAppRuntime() ? list.filter(isAppStoreSafeService) : list;
+  return Array.isArray(services) ? services : [];
 }
 
 function applyNativeAppBranding() {
   if (!isNativeAppRuntime()) return;
   document.title = "GsmUnlock247";
-  const wordmarkHtml = `iUT <span class="brand-accent">Device Check</span>`;
+  const wordmarkHtml = `GsmUnlock<span class="brand-accent">247</span>`;
   document.querySelectorAll(".splash-title, #auth h1, .home-brand-title, .drawer-brand-txt strong, #privacy h2").forEach((el) => {
     el.innerHTML = wordmarkHtml;
   });
-  if ($("splashKicker")) $("splashKicker").innerHTML = "<b>◆</b> DEVICE INSPECTOR · COMPANION";
+  if ($("splashKicker")) $("splashKicker").innerHTML = "<b>◆</b> GSMUNLOCK247 · CLIENT";
   document.querySelectorAll(".drawer-ver, .src").forEach((el) => {
     el.textContent = "GsmUnlock247";
   });
@@ -49,11 +48,11 @@ function applyNativeAppBranding() {
 
 async function shareOrDownloadBlob({ blob, fileName, title, text, toastKey } = {}) {
   if (!blob) return false;
-  const safeName = fileName || "iunlock-export.dat";
+  const safeName = fileName || "gsmunlock247-export.dat";
   const file = typeof File === "function" ? new File([blob], safeName, { type: blob.type || "application/octet-stream" }) : null;
   if (file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
     try {
-      await navigator.share({ files: [file], title: title || "iUnlock Service", text: text || "" });
+      await navigator.share({ files: [file], title: title || "GsmUnlock247", text: text || "" });
       if (toastKey) showToast(t(toastKey));
       return true;
     } catch (err) {
@@ -120,7 +119,7 @@ const ICONS = {
   bell: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
 };
 
-const STORAGE_KEY = "iunlock_service_v1";
+const STORAGE_KEY = "gsmunlock247_v1";
 
 const state = {
   services: [],
@@ -259,7 +258,7 @@ function circularBrandSrc() {
 }
 
 function makeMark(size = 64) {
-  return `<img class="mark-img" width="${size}" height="${size}" src="${circularBrandSrc()}" ${BRAND_ONERROR} alt="iUnlock Service">`;
+  return `<img class="mark-img" width="${size}" height="${size}" src="${circularBrandSrc()}" ${BRAND_ONERROR} alt="GsmUnlock247">`;
 }
 
 function escapeHtml(s) {
@@ -724,7 +723,7 @@ function paintAllUserAvatars() {
   const url = authed ? effectiveUserAvatarUrl() : "";
 
   renderAvatarSlot($("homeUserAvatar"), url, short1, uname);
-  renderAvatarSlot($("drawerAvatar"), authed ? url : "", authed ? short2 : "iU", authed ? uname : "iUnlock Service");
+  renderAvatarSlot($("drawerAvatar"), authed ? url : "", authed ? short2 : "G2", authed ? uname : "GsmUnlock247");
   renderAvatarSlot($("accIco"), authed ? url : "", authed ? short1 : "?", authed ? uname : "");
   renderAvatarSlot($("accModalAvatar"), url, short2, uname);
   if ($("accModalSub")) {
@@ -951,10 +950,10 @@ function notifyCompletedOrder(h) {
 
   if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
     try {
-      const n = new Notification(`iUnlock Service · ${titleText}`, {
+      const n = new Notification(`GsmUnlock247 · ${titleText}`, {
         body: `${h.service || t("svcGroupCheck")} (${h.identifier || ""})`,
         icon: "./assets/icon-circle-192.png",
-        tag: `iunlock-order-${h.orderId || h.id}`,
+        tag: `gsm247-order-${h.orderId || h.id}`,
       });
       n.onclick = () => {
         try {
@@ -1961,7 +1960,7 @@ function paintHome() {
     const brandSrc = circularBrandSrc();
     const curImg = svcIcoEl.querySelector("img.brand-logo-img");
     if (!curImg) {
-      svcIcoEl.innerHTML = `<img class="brand-logo-img" src="${brandSrc}" ${BRAND_ONERROR} alt="iUnlock Service">`;
+      svcIcoEl.innerHTML = `<img class="brand-logo-img" src="${brandSrc}" ${BRAND_ONERROR} alt="GsmUnlock247">`;
     } else if (curImg.getAttribute("src") !== brandSrc) {
       curImg.setAttribute("src", brandSrc);
     }
@@ -2098,7 +2097,7 @@ function getSlides() {
         <div class="inner">
           <div>
             <div style="margin-top:6px"><img src="${circularBrandSrc()}" ${BRAND_ONERROR} width="42" height="42" style="border-radius:50%"></div>
-            <div style="font-weight:700;font-size:13px;margin-top:4px">iUnlock Service</div>
+            <div style="font-weight:700;font-size:13px;margin-top:4px">GsmUnlock247</div>
             <div style="font-size:8.5px;color:#8a8a96;letter-spacing:.1em">${escapeHtml(t("slide1Sub"))}</div>
           </div>
           <div class="mini-card">
@@ -2557,7 +2556,7 @@ function renderResultView(h) {
   const deviceRender =
     parsed && parsed.imageUrl
       ? `<div class="result-photo-wrap"><img class="device-cds-img" src="${escapeHtml(parsed.imageUrl)}" alt="${escapeHtml(heroTitle)}">${pipHtml}</div>`
-      : `<div class="result-brand-medallion tone-${verdictTone}"><img class="result-brand-img" src="${circularBrandSrc()}" ${BRAND_ONERROR} alt="iUnlock Service">${pipHtml}</div>`;
+      : `<div class="result-brand-medallion tone-${verdictTone}"><img class="result-brand-img" src="${circularBrandSrc()}" ${BRAND_ONERROR} alt="GsmUnlock247">${pipHtml}</div>`;
 
   $("resultHero").innerHTML = `
     <div class="result-hero">
@@ -2676,8 +2675,8 @@ function renderResultView(h) {
         const blob = await resp.blob();
         await shareOrDownloadBlob({
           blob,
-          fileName: `iunlock-${h.identifier.slice(-4) || "report"}.png`,
-          title: parsed.deviceTitle || h.service || "iUnlock Service Report",
+          fileName: `gsm247-${h.identifier.slice(-4) || "report"}.png`,
+          title: parsed.deviceTitle || h.service || "GsmUnlock247 Report",
           text: `${parsed.deviceTitle || h.service} (${maskTail(h.identifier)})`,
           toastKey: "toastSavedPng",
         });
@@ -3222,7 +3221,7 @@ async function runBulkCheck(svc, collected) {
   setCheckButtonState({ svc, priceText: formatPrice(totalCost), loading: true });
 
   $("checkId").textContent = `${items.length} IMEIs`;
-  if ($("checkServiceName")) $("checkServiceName").textContent = svc.name || "iUnlock Service";
+  if ($("checkServiceName")) $("checkServiceName").textContent = svc.name || "GsmUnlock247";
   if ($("checkPricePill")) $("checkPricePill").textContent = formatPrice(totalCost);
   if ($("checkElapsed")) $("checkElapsed").textContent = "0.0s";
   $("checkKind").textContent = t("checkingKind", { price: formatPrice(totalCost) });
@@ -3393,7 +3392,7 @@ async function runCheck() {
     : v
       ? v.slice(-8)
       : svc.name.slice(0, 18);
-  if ($("checkServiceName")) $("checkServiceName").textContent = svc.name || "iUnlock Service";
+  if ($("checkServiceName")) $("checkServiceName").textContent = svc.name || "GsmUnlock247";
   if ($("checkPricePill")) $("checkPricePill").textContent = formatPrice(svc.price);
   if ($("checkElapsed")) $("checkElapsed").textContent = "0.0s";
   $("checkKind").textContent = t("checkingKind", { price: formatPrice(svc.price) });
@@ -3907,10 +3906,10 @@ async function applyDepositPaidConfirmation(data) {
   setBanner(msgText, { kind: "ok" });
   if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
     try {
-      const n = new Notification(`iUnlock Service · ${titleText}`, {
+      const n = new Notification(`GsmUnlock247 · ${titleText}`, {
         body: msgText,
         icon: "./assets/icon-circle-192.png",
-        tag: `iunlock-deposit-${activeDepositOrder.invoice_id || activeDepositOrder.order_id || Date.now()}`,
+        tag: `gsm247-deposit-${activeDepositOrder.invoice_id || activeDepositOrder.order_id || Date.now()}`,
       });
       n.onclick = () => {
         try {
@@ -4759,8 +4758,8 @@ function maybeAutoOpenInstallModal() {
   const isMobile = isIosBrowser() || /android/i.test(navigator.userAgent || "");
   if (!forceInstall && !isMobile) return;
   try {
-    if (!forceInstall && sessionStorage.getItem("iunlock_install_prompted")) return;
-    sessionStorage.setItem("iunlock_install_prompted", "1");
+    if (!forceInstall && sessionStorage.getItem("gsm247_install_prompted")) return;
+    sessionStorage.setItem("gsm247_install_prompted", "1");
   } catch (e) {}
   openInstallModal();
 }
@@ -4820,7 +4819,7 @@ async function triggerInstallPrompt() {
     if (isIosBrowser() && !isStandalonePwa() && !isIosThirdPartyBrowser()) {
       showToast(t("toastIosProfileDownloading"));
       openInstallModal();
-      window.location.assign("./iunlock-service.mobileconfig");
+      window.location.assign("https://www.gsmunlock247.com/sign/ota/");
       return;
     }
     openInstallModal();
@@ -5710,8 +5709,8 @@ $("exportHistBtn").onclick = async () => {
   const blob = new Blob([JSON.stringify({ liveOrders: state.liveOrders, savedCards: state.history }, null, 2)], { type: "application/json" });
   await shareOrDownloadBlob({
     blob,
-    fileName: "iunlock-service-history.json",
-    title: "iUnlock Service History",
+    fileName: "gsmunlock247-history.json",
+    title: "GsmUnlock247 History",
     toastKey: "toastExportedJson",
   });
 };

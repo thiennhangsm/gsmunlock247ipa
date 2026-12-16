@@ -162,7 +162,7 @@
   }
 
   function rpIdForHost() {
-    if (typeof window === "undefined" || !window.location) return "iunlockteam.com";
+    if (typeof window === "undefined" || !window.location) return "www.gsmunlock247.com";
     const host = window.location.hostname || "";
     if (!host || host === "localhost" || host === "127.0.0.1") return host || "localhost";
     return host;
@@ -229,7 +229,7 @@
       const cred = await navigator.credentials.create({
         publicKey: {
           challenge,
-          rp: { name: "iUnlock Service", id: rpIdForHost() },
+          rp: { name: "GsmUnlock247", id: rpIdForHost() },
           user: { id: userId, name: cleanUser, displayName: cleanUser },
           pubKeyCredParams: [{ type: "public-key", alg: -7 }],
           authenticatorSelection: {

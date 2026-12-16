@@ -648,7 +648,7 @@
       body: {
         username: String(username || "").trim(),
         password: String(password || ""),
-        device_name: "iUnlock Service iOS",
+        device_name: "GsmUnlock247 iOS",
       },
     });
   }
@@ -663,7 +663,7 @@
       body: {
         pending_token: String(pending_token || ""),
         otp_code: String(otp_code || "").trim(),
-        device_name: "iUnlock Service iOS",
+        device_name: "GsmUnlock247 iOS",
       },
     });
   }
@@ -700,7 +700,7 @@
       body: {
         email: String(email || "").trim(),
         otp: String(otp || "").trim(),
-        device_name: "iUnlock Service iOS",
+        device_name: "GsmUnlock247 iOS",
       },
     });
   }
@@ -1217,7 +1217,7 @@
       body: {
         credential_id: String(credentialId || ""),
         public_key: String(publicKey || ""),
-        device_name: String(deviceName || "iUnlock Service iPhone"),
+        device_name: String(deviceName || "GsmUnlock247 iPhone"),
       },
     });
   }
@@ -1235,7 +1235,7 @@
         signature: String(payload.signature || ""),
         authenticator_data: String(payload.authenticatorData || ""),
         client_data_json: String(payload.clientDataJson || ""),
-        device_name: String(payload.deviceName || "iUnlock Service iPhone"),
+        device_name: String(payload.deviceName || "GsmUnlock247 iPhone"),
       },
     });
   }

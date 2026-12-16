@@ -320,7 +320,7 @@
     }
     ctx.fillStyle = "#9b9ba6";
     ctx.font = "600 18px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-    ctx.fillText("iUNLOCK SERVICE · DEVICE REPORT", brandImg && brandImg.complete ? 96 : 52, 57);
+    ctx.fillText("GSMUNLOCK247 · ORDER REPORT", brandImg && brandImg.complete ? 96 : 52, 57);
 
     // Title
     ctx.fillStyle = "#f5f5f7";
@@ -398,7 +398,7 @@
       typeof document !== "undefined" && document.documentElement && document.documentElement.lang === "vi"
         ? "vi-VN"
         : "en-US";
-    ctx.fillText(`Checked ${new Date(item.at || Date.now()).toLocaleString(exportLocale)}  ·  iUnlock Service (iunlockteam.com)`, 52, height - 30);
+    ctx.fillText(`Checked ${new Date(item.at || Date.now()).toLocaleString(exportLocale)}  ·  GsmUnlock247 (gsmunlock247.com)`, 52, height - 30);
 
     return canvas.toDataURL("image/png");
   }
