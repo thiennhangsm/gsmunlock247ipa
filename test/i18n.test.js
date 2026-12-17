@@ -88,8 +88,10 @@ test("Menu renames and language switchers exist in index.html and sw.js caches i
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   const sw = fs.readFileSync(path.join(__dirname, "..", "public", "sw.js"), "utf8");
 
-  assert.match(html, /id="drawerUtilityTitle">Place Order</);
-  assert.match(html, /id="drawerInstallTitle">Installer Now</);
+  assert.doesNotMatch(html, /id="drawerUtilityBtn"/);
+  assert.doesNotMatch(html, /id="drawerInstallBtn"/);
+  assert.doesNotMatch(html, /id="drawerGuideBtn"/);
+  assert.doesNotMatch(html, /id="installAppCard"/);
   assert.equal(html.includes("IMEI / Serial Utility"), false);
   assert.equal(html.includes("App Icon / Install"), false);
   assert.match(html, /id="authLangBtn"/);

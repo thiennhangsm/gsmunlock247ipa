@@ -5207,7 +5207,7 @@ if ($("authFaceIdBtn")) $("authFaceIdBtn").onclick = handleFaceIdLogin;
 });
 
 $("authInstallBtn").onclick = triggerInstallPrompt;
-$("installAppCard").onclick = openInstallModal;
+if ($("installAppCard")) $("installAppCard").onclick = openInstallModal;
 $("installClose").onclick = $("installOkBtn").onclick = () => $("installModal").classList.remove("on");
 $("installNowBtn").onclick = triggerInstallPrompt;
 
