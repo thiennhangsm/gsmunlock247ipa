@@ -1764,6 +1764,83 @@ async function resendRegisterOtp() {
 }
 
 let activeSyncPromise = null;
+let sessionLogoutInFlight = false;
+let sessionVerifyInFlight = false;
+
+function isAuthInvalidResponse(resp) {
+  if (!resp) return false;
+  if (resp.status === 401 || resp.status === 403) return true;
+  if (resp.data && resp.data.requireAuth) return true;
+  const code = String((resp.data && resp.data.code) || "").toUpperCase();
+  return code === "PASSWORD_CHANGED" || code === "TOKEN_REVOKED" || code === "TOKEN_INVALID" || code === "SESSION_INVALIDATED" || code === "ACCOUNT_SUSPENDED";
+}
+
+async function forceSessionLogout(code = "SESSION_INVALIDATED", serverMsg = "") {
+  if (sessionLogoutInFlight) return;
+  sessionLogoutInFlight = true;
+  try {
+    state.lastSyncStatus = 401;
+    clearTimeout(bgOrderMonitorTimer);
+    bgOrderMonitorTimer = 0;
+    clearDepositPollTimer();
+    closeLangMenus();
+    closeSlideMenu();
+    ["accountModal", "depositModal", "deleteAccountModal", "notifModal", "localToolModal", "legalModal", "installModal", "bulkResultModal", "sheet"].forEach((id) => {
+      if ($(id)) $(id).classList.remove("on");
+    });
+
+    const upperCode = String(code || "").toUpperCase();
+    const shouldRevokeBio = upperCode === "PASSWORD_CHANGED" || upperCode === "ACCOUNT_SUSPENDED" || upperCode === "TOKEN_REVOKED";
+    if (shouldRevokeBio && Biometric && typeof Biometric.disable === "function") {
+      await Biometric.disable({
+        apiClient: ApiClient,
+        serverBase: state.account.serverBase,
+        token: state.account.token,
+      }).catch(() => null);
+    }
+
+    const msgText =
+      upperCode === "ACCOUNT_SUSPENDED"
+        ? t("toastAccountSuspended")
+        : upperCode === "PASSWORD_CHANGED"
+          ? t("toastPasswordChanged")
+          : localizeMsg(serverMsg) || t("toastPasswordChanged");
+
+    await signOut({
+      skipLogout: true,
+      toastText: msgText,
+      authNotice: msgText,
+    });
+    if ($("authMsg")) {
+      $("authMsg").className = "auth-msg err";
+      $("authMsg").textContent = msgText;
+    }
+  } finally {
+    sessionLogoutInFlight = false;
+  }
+}
+
+async function verifyActiveSessionNow() {
+  if (!state.account.token || sessionVerifyInFlight || sessionLogoutInFlight) return true;
+  sessionVerifyInFlight = true;
+  try {
+    const meResp = await ApiClient.me(state.account.serverBase, state.account.token).catch(() => null);
+    if (isAuthInvalidResponse(meResp)) {
+      await forceSessionLogout(meResp?.data?.code, meResp?.data?.message);
+      return false;
+    }
+    if (meResp && meResp.data && meResp.data.success && meResp.data.user) {
+      state.account.user = meResp.data.user;
+      save();
+      if ($("home") && $("home").classList.contains("on")) paintHome();
+      if ($("accountModal") && $("accountModal").classList.contains("on")) paintAccountModalFields(true);
+      return true;
+    }
+    return true;
+  } finally {
+    sessionVerifyInFlight = false;
+  }
+}
 
 async function syncUserProfileAndServices(opts = {}) {
   if (!state.account.token) return false;
@@ -1773,35 +1850,12 @@ async function syncUserProfileAndServices(opts = {}) {
 
   const run = (async () => {
     state.lastSyncStatus = 0;
-    let curUser = state.account.user;
-    let meResp = null;
 
-    if (!curUser || !curUser.username || !effectivePhpKey()) {
-      meResp = await ApiClient.me(state.account.serverBase, state.account.token).catch(() => null);
-      if (meResp && meResp.status === 401) {
-        state.lastSyncStatus = 401;
-        return false;
-      }
-      if (meResp && meResp.data && meResp.data.success && meResp.data.user) {
-        state.account.user = meResp.data.user;
-        curUser = meResp.data.user;
-      }
-    }
-
-    let [freshMeResp, svcResp] = await Promise.all([
-      meResp
-        ? Promise.resolve(meResp)
-        : ApiClient.me(state.account.serverBase, state.account.token).catch(() => null),
-      ApiClient.services(state.account.serverBase, {
-        token: state.account.token,
-        apiKey: effectivePhpKey(),
-        dhruKey: effectiveDhruKey(),
-        username: (curUser && curUser.username) || "",
-      }).catch(() => null),
-    ]);
-
-    if ((freshMeResp && freshMeResp.status === 401) || (svcResp && svcResp.status === 401 && !svcResp?.data?.success)) {
-      state.lastSyncStatus = 401;
+    // SECURITY: Always verify active login session (/me) FIRST before fetching services or showing dashboard.
+    const freshMeResp = await ApiClient.me(state.account.serverBase, state.account.token).catch(() => null);
+    if (isAuthInvalidResponse(freshMeResp)) {
+      state.lastSyncStatus = freshMeResp.status || 401;
+      await forceSessionLogout(freshMeResp?.data?.code, freshMeResp?.data?.message);
       return false;
     }
 
@@ -1809,7 +1863,20 @@ async function syncUserProfileAndServices(opts = {}) {
     const updatedUser = Boolean(meData && meData.success && meData.user);
     if (updatedUser) {
       state.account.user = meData.user;
-      curUser = meData.user;
+    }
+    let curUser = state.account.user;
+
+    const svcResp = await ApiClient.services(state.account.serverBase, {
+      token: state.account.token,
+      apiKey: effectivePhpKey(),
+      dhruKey: effectiveDhruKey(),
+      username: (curUser && curUser.username) || "",
+    }).catch(() => null);
+
+    if (isAuthInvalidResponse(svcResp) && !svcResp?.data?.success) {
+      state.lastSyncStatus = svcResp.status || 401;
+      await forceSessionLogout(svcResp?.data?.code, svcResp?.data?.message);
+      return false;
     }
     if (curUser && curUser.username) {
       syncUserAvatar(Boolean(opts.force)).catch(() => null);
@@ -3132,6 +3199,10 @@ async function syncOrders(silent = false) {
       ApiClient.orders(state.account.serverBase, state.account.token),
       ApiClient.me(state.account.serverBase, state.account.token).catch(() => null),
     ]);
+    if (isAuthInvalidResponse(meResp) || isAuthInvalidResponse(ordResp)) {
+      await forceSessionLogout((meResp?.data?.code || ordResp?.data?.code), (meResp?.data?.message || ordResp?.data?.message));
+      return;
+    }
     if (meResp && meResp.data && meResp.data.success && meResp.data.user) {
       state.account.user = meResp.data.user;
     }
@@ -4118,6 +4189,10 @@ function openAccountModal() {
   syncUserAvatar(true).catch(() => null);
   ApiClient.me(state.account.serverBase, state.account.token)
     .then((resp) => {
+      if (isAuthInvalidResponse(resp)) {
+        forceSessionLogout(resp?.data?.code, resp?.data?.message);
+        return;
+      }
       if (resp && resp.data && resp.data.success && resp.data.user) {
         state.account.user = resp.data.user;
         save();
@@ -5237,26 +5312,34 @@ async function boot() {
   startBackgroundSyncLoop();
 
   if (state.account.token) {
+    $("bootLine").innerHTML = `<i class="pulse-dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></i> ${escapeHtml(t("bootCheckingSession"))}`;
+    // SECURITY: Verify login session with server FIRST before ever showing Home.
+    const meCheck = await ApiClient.me(state.account.serverBase, state.account.token).catch(() => null);
+    if (isAuthInvalidResponse(meCheck)) {
+      await forceSessionLogout(meCheck?.data?.code, meCheck?.data?.message);
+      return;
+    }
+    if (meCheck && meCheck.data && meCheck.data.success && meCheck.data.user) {
+      state.account.user = meCheck.data.user;
+      restoreAccountCatalogCache();
+      save();
+    }
     $("bootLine").innerHTML = `<i class="pulse-dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></i> ${escapeHtml(t("bootSyncingAccount"))}`;
     const ok = await syncUserProfileAndServices({ force: true }).catch(() => false);
-    const hasCachedSession = Boolean(state.account.user && state.services.length > 0 && state.lastSyncStatus !== 401);
+    if (!state.account.token || state.lastSyncStatus === 401 || state.lastSyncStatus === 403) {
+      return;
+    }
+    const isOfflineFallback = !meCheck && Boolean(state.account.user && state.services.length > 0 && state.lastSyncStatus === 0);
     setTimeout(() => {
-      if (ok || hasCachedSession) {
+      if (state.account.token && (ok || isOfflineFallback)) {
         show("home");
         syncOrders(true);
         schedulePendingOrdersMonitor(1200);
       } else {
-        state.account.token = "";
-        state.account.user = null;
-        state.account.avatarUrl = "";
-        avatarSyncInFlight = "";
-        avatarSyncedKey = "";
-        save();
-        paintAllUserAvatars();
-        show("auth");
+        forceSessionLogout("SESSION_INVALIDATED");
       }
       maybeAutoOpenInstallModal();
-    }, 450);
+    }, 350);
   } else {
     $("bootLine").innerHTML = `<i class="pulse-dot"></i> ${escapeHtml(t("bootReadyAuth"))}`;
     setTimeout(() => {
@@ -5273,8 +5356,8 @@ function startBackgroundSyncLoop() {
     if (document.hidden || !state.account.token || state.checkingBusy || catalogBgSyncInFlight) return;
     catalogBgSyncInFlight = true;
     try {
-      const ok = await syncUserProfileAndServices().catch(() => false);
-      if (ok) {
+      const ok = await syncUserProfileAndServices({ force: true }).catch(() => false);
+      if (ok && state.account.token) {
         if ($("home").classList.contains("on")) paintHome();
         if ($("sheet").classList.contains("on")) renderCatalog();
         if ($("settings").classList.contains("on")) paintSettings();
@@ -5282,7 +5365,7 @@ function startBackgroundSyncLoop() {
     } finally {
       catalogBgSyncInFlight = false;
     }
-  }, 20000);
+  }, 15000);
 }
 
 /* ---------------- DOM Listeners ---------------- */
@@ -6034,6 +6117,10 @@ $("exportHistBtn").onclick = async () => {
 
 async function refreshOnResume() {
   if (document.hidden || !state.account.token) return;
+  // SECURITY: Always verify login/password validity immediately on app resume
+  const sessionOk = await verifyActiveSessionNow();
+  if (!sessionOk || !state.account.token) return;
+
   if ($("depositModal") && $("depositModal").classList.contains("on") && activeDepositOrder && !activeDepositOrder.paid && !activeDepositOrder.cancelled) {
     pollDepositStatus(false);
     if (!depositStreamCtrl) startDepositRealtimeWatch();
@@ -6045,7 +6132,7 @@ async function refreshOnResume() {
   catalogBgSyncInFlight = true;
   try {
     const ok = await syncUserProfileAndServices({ force: true });
-    if (ok) {
+    if (ok && state.account.token) {
       if ($("home").classList.contains("on")) paintHome();
       if ($("sheet").classList.contains("on")) renderCatalog();
       if ($("settings").classList.contains("on")) paintSettings();
@@ -6062,6 +6149,11 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("focus", refreshOnResume);
 window.addEventListener("online", refreshOnResume);
+if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && typeof window.Capacitor.Plugins.App.addListener === "function") {
+  window.Capacitor.Plugins.App.addListener("appStateChange", (st) => {
+    if (st && st.isActive) refreshOnResume();
+  });
+}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if (state.theme === "system") applyTheme("system");
 });

@@ -111,6 +111,8 @@
       toastFaceIdEnabled: "Face ID enabled · @{user}",
       toastFaceIdSkipped: "Signed in (Face ID skipped)",
       toastSessionExpired: "Session expired. Please sign in again.",
+      toastPasswordChanged: "Password changed or session expired. Please sign in again.",
+      toastAccountSuspended: "Your account has been suspended. Please contact support.",
 
       // Onboarding Guide
       btnDone: "DONE",
@@ -702,6 +704,8 @@
       toastFaceIdEnabled: "Đã bật Face ID · @{user}",
       toastFaceIdSkipped: "Đã đăng nhập (bỏ qua Face ID)",
       toastSessionExpired: "Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.",
+      toastPasswordChanged: "Mật khẩu đã thay đổi hoặc phiên hết hạn. Vui lòng đăng nhập lại.",
+      toastAccountSuspended: "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ hỗ trợ.",
 
       // Onboarding Guide
       btnDone: "XONG",
@@ -1290,6 +1294,8 @@
     toastFaceIdEnabled: "เปิดใช้ Face ID แล้ว · @{user}",
     toastFaceIdSkipped: "เข้าสู่ระบบแล้ว (ข้าม Face ID)",
     toastSessionExpired: "เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่",
+    toastPasswordChanged: "รหัสผ่านถูกเปลี่ยนหรือเซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่",
+    toastAccountSuspended: "บัญชีของคุณถูกระงับ กรุณาติดต่อฝ่ายสนับสนุน",
     liveText: "สด",
     topLiveBadge: "สด",
     topLiveFormat: "{user} · สด",
