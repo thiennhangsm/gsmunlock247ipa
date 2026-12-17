@@ -87,6 +87,11 @@ test("flagBadge renders circular vector SVG flags and translate interpolates pla
   assert.equal(I18n.normalizeLang("vi-VN"), "vi");
   assert.equal(I18n.normalizeLang("th-TH"), "th");
   assert.equal(I18n.normalizeLang("en-US"), "en");
+  assert.equal(I18n.localizeDeliveryTime("1-5 Minutes", "th"), "1-5 นาที");
+  assert.equal(I18n.localizeDeliveryTime("Minutes", "vi"), "phút");
+  assert.equal(I18n.localizeFieldName("Username", "th"), "ชื่อผู้ใช้");
+  assert.equal(I18n.localizeRole("User", "th"), "ผู้ใช้");
+  assert.equal(I18n.localizeStatus("Completed", "th"), "สำเร็จ");
   assert.equal(I18n.translate("vi", "toastOrderPlacedPaid", { id: 535, price: "$0.10" }), "Đã đặt đơn #535 · -$0.10");
   assert.equal(I18n.translate("en", "toastOrderPlacedPaid", { id: 535, price: "$0.10" }), "Order #535 placed · -$0.10");
 });

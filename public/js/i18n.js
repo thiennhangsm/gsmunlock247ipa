@@ -236,7 +236,7 @@
       errValidEmailFor: "Enter a valid email for {label}.",
       errNumberRange: "Enter {label} between {min} and {max}.",
       selectOptionPh: "Select {label}...",
-      qntLabel: "Quantity (QNT)",
+      qntLabel: "Quantity",
       phEnterImei: "Enter 15-digit IMEI",
       phEnterImeiSerial: "Enter IMEI or Serial",
       phEnterField: "Enter {name}",
@@ -599,6 +599,20 @@
       favAddAria: "Save to favorites",
       favRemoveAria: "Remove from favorites",
       favQuickTitle: "FAVORITES",
+      authForgotPassword: "Forgot Password?",
+      regPortalTitle: "Create GsmUnlock247.com Account",
+      regPortalDesc: "Register directly on www.gsmunlock247.com to get full wholesale pricing, then return here to sign in.",
+      roleUser: "User",
+      roleReseller: "Reseller",
+      roleVip: "VIP",
+      roleAdmin: "Admin",
+      statusPending: "Pending",
+      statusCompleted: "Completed",
+      statusRejected: "Rejected",
+      statusCancelled: "Cancelled",
+      statusRefunded: "Refunded",
+      statusFailed: "Failed",
+      statusWaiting: "Waiting",
     },
 
     vi: {
@@ -813,7 +827,7 @@
       errValidEmailFor: "Vui lòng nhập email hợp lệ cho {label}.",
       errNumberRange: "Nhập {label} trong khoảng từ {min} đến {max}.",
       selectOptionPh: "Chọn {label}...",
-      qntLabel: "Số lượng (QNT)",
+      qntLabel: "Số lượng",
       phEnterImei: "Nhập IMEI 15 chữ số",
       phEnterImeiSerial: "Nhập IMEI hoặc Serial",
       phEnterField: "Nhập {name}",
@@ -1176,6 +1190,20 @@
       favAddAria: "Lưu vào yêu thích",
       favRemoveAria: "Bỏ khỏi yêu thích",
       favQuickTitle: "YÊU THÍCH",
+      authForgotPassword: "Quên mật khẩu?",
+      regPortalTitle: "Tạo tài khoản GsmUnlock247.com",
+      regPortalDesc: "Đăng ký trực tiếp tại www.gsmunlock247.com để nhận giá sỉ đầy đủ, sau đó quay lại đây đăng nhập.",
+      roleUser: "Thành viên",
+      roleReseller: "Đại lý",
+      roleVip: "VIP",
+      roleAdmin: "Quản trị",
+      statusPending: "Chờ xử lý",
+      statusCompleted: "Hoàn thành",
+      statusRejected: "Từ chối",
+      statusCancelled: "Đã hủy",
+      statusRefunded: "Đã hoàn tiền",
+      statusFailed: "Thất bại",
+      statusWaiting: "Đang chờ",
     },
   };
 
@@ -1360,7 +1388,7 @@
     errValidEmailFor: "กรุณากรอกอีเมลให้ถูกต้องสำหรับ {label}",
     errNumberRange: "กรุณากรอก {label} ระหว่าง {min} ถึง {max}",
     selectOptionPh: "เลือก {label}...",
-    qntLabel: "จำนวน (QNT)",
+    qntLabel: "จำนวน",
     phEnterImei: "กรอก IMEI 15 หลัก",
     phEnterImeiSerial: "กรอก IMEI หรือ Serial",
     phEnterField: "กรอก {name}",
@@ -1543,7 +1571,7 @@
     favRemoveAria: "ลบออกจากรายการโปรด",
     favQuickTitle: "รายการโปรด",
     catCheckPhp: "สั่ง IMEI",
-    catServerDhru: "สั่ง Server",
+    catServerDhru: "สั่งเซิร์ฟเวอร์",
     catFree: "ฟรี ($0)",
     lblFreeServices: "บริการฟรี",
     catalogSyncing: "กำลังซิงก์บริการจาก GsmUnlock247...",
@@ -1554,7 +1582,7 @@
     svcDeliveryInstant: "ทันที",
     svcGroupCheck: "ตรวจสอบ",
     svcRemoteDhru: "คำสั่งรีโมท",
-    svcServerDhru: "คำสั่ง Server",
+    svcServerDhru: "คำสั่งเซิร์ฟเวอร์",
     svcCheckPhp: "คำสั่ง IMEI",
     menuNavLabel: "เมนูหลัก",
     menuToolsLabel: "การตั้งค่าด่วน",
@@ -1564,7 +1592,7 @@
     menuSignInSub: "เชื่อมต่อบัญชี GsmUnlock247",
     menuAccSub: "{count} บริการ · แตะดูข้อมูลบัญชี",
     menuPlaceOrder: "สั่งซื้อบริการ",
-    menuPlaceOrderNavSub: "เครื่องมือ IMEI / Serial และ Server",
+    menuPlaceOrderNavSub: "เครื่องมือ IMEI / Serial และเซิร์ฟเวอร์",
     menuPlaceOrderToolSub: "ส่ง IMEI, Serial และ Server",
     menuServices: "แคตตาล็อกบริการ",
     menuServicesSub: "ราคากลุ่มและตัวกรอง",
@@ -1625,6 +1653,106 @@
     notificationsHourAgo: "{count} ชม.ที่แล้ว",
     notificationsDayAgo: "{count} วันที่แล้ว",
     notificationsActionView: "ดู",
+    authForgotPassword: "ลืมรหัสผ่าน?",
+    regPortalTitle: "สร้างบัญชี GsmUnlock247.com",
+    regPortalDesc: "สมัครสมาชิกโดยตรงที่ www.gsmunlock247.com เพื่อรับราคาส่งเต็มรูปแบบ แล้วกลับมาเข้าสู่ระบบที่นี่",
+    roleUser: "ผู้ใช้",
+    roleReseller: "ตัวแทน",
+    roleVip: "วีไอพี",
+    roleAdmin: "ผู้ดูแล",
+    statusPending: "รอดำเนินการ",
+    statusCompleted: "สำเร็จ",
+    statusRejected: "ถูกปฏิเสธ",
+    statusCancelled: "ยกเลิกแล้ว",
+    statusRefunded: "คืนเงินแล้ว",
+    statusFailed: "ไม่สำเร็จ",
+    statusWaiting: "กำลังรอ",
+    btnDone: "เสร็จสิ้น",
+    onboardHintNext: "แตะหรือปัดเพื่อดูถัดไป",
+    onboardHintBack: "แตะเพื่อกลับไปหน้าเข้าสู่ระบบ",
+    slide1Kicker: "ขั้นตอนที่ 1 · เข้าสู่ระบบบัญชี",
+    slide1Title: "เข้าสู่ระบบด้วยบัญชี GsmUnlock247 ของคุณ",
+    slide1Copy: "ระดับบัญชี ราคากลุ่มเฉพาะ และยอดเครดิตจะซิงก์ให้อัตโนมัติ",
+    slide1Sub: "ราคากลุ่ม · ซิงก์เครดิตสด",
+    slide1Tier: "ระดับ: ตัวแทน",
+    slide1Svc: "ตรวจสอบ FMI เปิด/ปิด",
+    slide1PriceMeta: "$0.02 · ทันที",
+    slide1Cta: "สั่งซื้อ · $0.02",
+    slide2Kicker: "ขั้นตอนที่ 2 · ราคากลุ่มสมาชิก",
+    slide2Title: "ทุกบริการแสดงราคาตรงตามระดับบัญชี",
+    slide2Copy: "ราคาปลีก ตัวแทน หรือราคาพิเศษจะแสดงชัดเจนในแคตตาล็อกทันที",
+    slide2Heading: "ราคาแคตตาล็อก",
+    slide2Badge: "ซิงก์จาก GSMUNLOCK247.COM",
+    slide3Kicker: "ขั้นตอนที่ 3 · หักเครดิตอัตโนมัติ",
+    slide3Title: "ชำระตามรายการจากยอดเครดิตของคุณ",
+    slide3Copy: "ส่ง IMEI หรือ Serial หักค่าบริการตามจริงและดูผลรายงานได้ทันที",
+    slide3Verdict: "หัก $0.02 · ปกติ",
+    slide3Lock: "ล็อกการเปิดใช้งาน",
+    slide3LockVal: "ปิด",
+    slide3Remain: "เครดิตคงเหลือ",
+    setInstantAppTitle: "ติดตั้งแอป",
+    setInstantAppSubReady: "ติดตั้งทางลัดแอปบนหน้าจอหลัก",
+    setInstantAppSubDefault: "ทางลัดแอปบนหน้าจอหลัก",
+    menuGuideTitle: "คู่มือใช้งาน",
+    menuGuideSub: "แนะนำการใช้งานด่วน",
+    menuInstantAppTitle: "ติดตั้งแอป",
+    menuInstantAppSub: "เพิ่มไปยังหน้าจอหลัก",
+    menuPrivacyTitle: "นโยบายความเป็นส่วนตัว",
+    menuPrivacySub: "ความปลอดภัยข้อมูลและกล้อง",
+    menuTermsTitle: "เงื่อนไขการใช้งาน",
+    menuTermsSub: "การตรวจสอบที่ได้รับอนุญาต",
+    delModalDesc: "การลบบัญชีถาวรจะออกจากระบบ ยกเลิกคีย์ Face ID ลบการ์ดที่บันทึกในเครื่อง และส่งคำขอปิดบัญชีสำหรับ @{user} คำสั่งซื้อที่ค้างอยู่หรือยอดคงเหลือต้องจัดการให้เรียบร้อยก่อนปิดบัญชีถาวร",
+    delPassLabel: "ยืนยันรหัสผ่าน",
+    delPassPh: "กรอกรหัสผ่านเพื่อยืนยันการลบ",
+    toastAccountClosureQueued: "ออกจากระบบและล้างข้อมูลในเครื่องแล้ว · ส่งคำขอปิดบัญชี @{user} ({ref})",
+    localKicker: "เครื่องมือในเครื่อง",
+    localTitle: "ตรวจสอบ IMEI และ Serial ออฟไลน์",
+    localDesc: "ตรวจสอบเช็คซัม Luhn ของ IMEI รหัส TAC หรือรูปแบบ Serial ในเครื่องโดยไม่ต้องต่ออินเทอร์เน็ต",
+    localPh: "กรอก IMEI 15 หลักหรือ Serial",
+    localEmpty: "กรอก IMEI หรือ Serial ด้านบนเพื่อตรวจสอบเช็คซัมและรูปแบบ",
+    localFormat: "รูปแบบ",
+    localStatus: "สถานะ",
+    localValid: "ถูกต้อง",
+    localInvalid: "ไม่ถูกต้อง",
+    localNormalized: "รูปแบบมาตรฐาน",
+    localGuidance: "คำแนะนำ",
+    installKicker: "ติดตั้งแอป",
+    installTitle: "GsmUnlock247",
+    installSubBadge: "ติดตั้งแอป · หน้าจอหลัก",
+    installSubBadgeIos: "iPhone / iPad · โปรไฟล์ 1 แตะ",
+    installSubBadgeAndroid: "Android · ติดตั้งแอป",
+    installAndroidBtn: "ติดตั้งแอป Android",
+    installGuidePrompt: "1. แตะปุ่มติดตั้งด้านล่าง\n2. ยืนยัน 'ติดตั้ง' บนหน้าต่างระบบ\n3. เปิด GsmUnlock247 จากหน้าจอหลัก",
+    installGuideIos: "1. แตะ 'ติดตั้งบน iPhone (1 แตะ)' ด้านล่าง\n2. แตะอนุญาต → การตั้งค่า → ดาวน์โหลดโปรไฟล์แล้ว → ติดตั้ง\n3. หรือใน Safari: แชร์ (⎙) → เพิ่มไปยังหน้าจอโฮม",
+    installGuideIosProfile: "1. แตะ 'ติดตั้งบน iPhone (1 แตะ)' ด้านล่าง\n2. แตะอนุญาต → การตั้งค่า → ดาวน์โหลดโปรไฟล์แล้ว → ติดตั้ง\n3. หรือใน Safari: แชร์ (⎙) → เพิ่มไปยังหน้าจอโฮม",
+    installGuideIosInApp: "1. เปิดลิงก์นี้ใน Safari\n2. แตะ 'ติดตั้งบน iPhone (1 แตะ)' หรือ แชร์ (⎙) → เพิ่มไปยังหน้าจอโฮม",
+    installGuideAndroidInApp: "1. แตะเมนู (⋮) มุมขวาบนแล้วเลือก 'เปิดใน Chrome'\n2. แตะ 'ติดตั้งทันที' หรือ 'ติดตั้งแอป'",
+    installIosProfileBtn: "ติดตั้งบน iPhone (1 แตะ)",
+    toastIosProfileDownloading: "กำลังดาวน์โหลดโปรไฟล์ — แตะอนุญาต แล้วไปที่ การตั้งค่า → ติดตั้ง",
+    installGuideBrowser: "1. เปิดเมนูเบราว์เซอร์ (⋮)\n2. เลือก 'ติดตั้งแอป' / 'เพิ่มไปยังหน้าจอหลัก'\n3. เปิด GsmUnlock247 จากหน้าจอหลัก",
+    btnInstallNow: "ติดตั้งทันที",
+    toastInstalling: "กำลังติดตั้งแอป...",
+    infoTitle: "IMEI หรือ Serial",
+    infoDesc: "IMEI มี 15 หลัก (กด *#06# เพื่อดู) ส่วน Serial พิมพ์อยู่บนกล่องหรือดูใน การตั้งค่า → ทั่วไป → เกี่ยวกับ กรุณาตรวจสอบเฉพาะอุปกรณ์ที่เป็นของคุณหรือได้รับอนุญาตเท่านั้น",
+    legalPrivKicker: "นโยบายความเป็นส่วนตัว",
+    legalPrivTitle: "นโยบายความเป็นส่วนตัว",
+    legalPrivHtml: "<p><strong>ข้อมูลที่แอปใช้:</strong> GsmUnlock247 เชื่อมต่อโดยตรงผ่าน HTTPS ที่เข้ารหัสไปยัง www.gsmunlock247.com โดยใช้โทเค็นเซสชันเมื่อคุณเข้าสู่ระบบ</p><p><strong>ข้อมูล IMEI และ Serial:</strong> รหัสอุปกรณ์ที่คุณกรอกหรือสแกนจะถูกส่งเพื่อดำเนินการตามบริการที่คุณเลือกเท่านั้น การ์ดรายงานและการตั้งค่าจะเก็บไว้ในเครื่องจนกว่าคุณจะลบ</p><p><strong>กล้องและรูปภาพ:</strong> สิทธิ์กล้องและรูปภาพใช้ในเครื่องเพื่อสแกนบาร์โค้ดหรืออ่านเลข IMEI/Serial เท่านั้น</p><p><strong>ไม่มีการติดตามโฆษณา:</strong> เราไม่ขายข้อมูลส่วนตัว ไม่ฝัง SDK โฆษณา และไม่ติดตามข้ามแอป</p><p><strong>การลบบัญชีและข้อมูล:</strong> คุณสามารถออกจากระบบและล้างข้อมูลในเครื่องได้ทุกเมื่อในหน้าบัญชี หรือส่งคำขอลบบัญชีถาวรไปที่ <strong>support@www.gsmunlock247.com</strong></p>",
+    legalTermsKicker: "เงื่อนไขการใช้งาน",
+    legalTermsTitle: "เงื่อนไขและสิทธิ์การตรวจสอบ",
+    legalTermsHtml: "<p><strong>การตรวจสอบที่ได้รับอนุญาตเท่านั้น:</strong> คุณสามารถตรวจสอบ IMEI และ Serial ได้เฉพาะอุปกรณ์ที่คุณเป็นเจ้าของหรือได้รับอนุญาตจากเจ้าของโดยชัดเจน</p><p><strong>การหักเครดิตล่วงหน้า:</strong> ทุกบริการแสดงราคาตามระดับบัญชีก่อนส่งคำสั่ง เมื่อยืนยันจะหักเครดิตตามราคาจริงจากยอดเงินคงเหลือ GsmUnlock247 ของคุณ</p><p><strong>ลักษณะข้อมูลตรวจสอบ:</strong> ข้อมูลเครือข่าย ประกัน Find My และสถานะเครื่องสะท้อนข้อมูล ณ เวลาที่ตรวจสอบ</p><p><strong>ฝ่ายสนับสนุน:</strong> สอบถามข้อมูลหรือปัญหาการชำระเงินได้ที่ <strong>support@www.gsmunlock247.com</strong></p>",
+    idHintDefault: "กรอก IMEI 15 หลักหรือ Serial 8–20 ตัวอักษร",
+    idErrDefault: "กรอก IMEI 15 หลักหรือ Serial อย่างน้อย 8 ตัวอักษร",
+    idChecksumDigitErr: "กรุณาตรวจสอบเลขหลักที่ 15",
+    idImeiInvalidLuhn: "เลข 15 หลักนี้ไม่ผ่านการตรวจเช็คซัม IMEI (หลักสุดท้ายควรเป็น {expected}) จึงไม่สามารถส่งได้",
+    idImeiValidHint: "IMEI 15 หลัก · Luhn ถูกต้อง · TAC {tac}",
+    idImeiMismatchHint: "15 หลัก · เช็คซัมไม่ตรง (ควรลงท้ายด้วย {expected})",
+    idPartialUnder: "กรอกแล้ว {len}/15 หลักสำหรับ IMEI",
+    idPartialOver: "{len} หลัก (IMEI ต้องมี 15 หลักเท่านั้น)",
+    idSerial10: "Serial 10 ตัวอักษร (Apple รุ่นใหม่ / OEM)",
+    idSerial12: "Serial 12 ตัวอักษร (Apple รุ่นเก่า / OEM)",
+    idSerial11: "Serial 11 ตัวอักษร",
+    idSerialOther: "Serial {len} ตัวอักษร",
+    idSerialShort: "Serial ต้องมีตัวอักษร/ตัวเลข 8–20 ตัว",
   });
 
   function translate(lang, key, vars = {}) {
@@ -1744,16 +1872,122 @@
   function localizeDeliveryTime(raw, lang) {
     const text = String(raw || "").trim();
     if (!text) return "";
-    if (normalizeLang(lang) === "vi") return text;
-    if (/^nhanh\s*\/\s*auto$/i.test(text)) return "Instant / Auto";
-    return text
-      .replace(/\bnhanh\b/gi, "Fast")
-      .replace(/\btức thì\b/gi, "Instant")
-      .replace(/\bgiây\b/gi, "sec")
-      .replace(/\bphút\b/gi, "min")
-      .replace(/\bgiờ\b/gi, "hr")
-      .replace(/\bngày\b/gi, "days")
-      .replace(/\btuần\b/gi, "weeks");
+    const code = normalizeLang(lang);
+    if (code === "en") {
+      if (/^nhanh\s*\/\s*auto$/i.test(text)) return "Instant / Auto";
+      return text
+        .replace(/\bnhanh\b/gi, "Fast")
+        .replace(/\btức thì\b/gi, "Instant")
+        .replace(/\bgiây\b/gi, "sec")
+        .replace(/\bphút\b/gi, "min")
+        .replace(/\bgiờ\b/gi, "hr")
+        .replace(/\bngày\b/gi, "days")
+        .replace(/\btuần\b/gi, "weeks");
+    }
+    if (code === "vi") {
+      if (/^instant\s*\/\s*auto$/i.test(text)) return "Tức thì / Tự động";
+      return text
+        .replace(/\bworking\s+days?\b/gi, "ngày làm việc")
+        .replace(/\bbusiness\s+days?\b/gi, "ngày làm việc")
+        .replace(/\breal\s*-?\s*time\b/gi, "Tức thì")
+        .replace(/\binstant(?:ly)?\b/gi, "Tức thì")
+        .replace(/\bauto(?:matic)?\b/gi, "Tự động")
+        .replace(/\bfast\b/gi, "Nhanh")
+        .replace(/\bseconds?\b|\bsecs?\b/gi, "giây")
+        .replace(/\bminutes?\b|\bmins?\b/gi, "phút")
+        .replace(/\bhours?\b|\bhrs?\b/gi, "giờ")
+        .replace(/\bdays?\b/gi, "ngày")
+        .replace(/\bweeks?\b/gi, "tuần");
+    }
+    if (code === "th") {
+      if (/^(?:instant|nhanh)\s*\/\s*auto$/i.test(text)) return "ทันที / อัตโนมัติ";
+      return text
+        .replace(/\bworking\s+days?\b/gi, "วันทำการ")
+        .replace(/\bbusiness\s+days?\b/gi, "วันทำการ")
+        .replace(/\breal\s*-?\s*time\b/gi, "ทันที")
+        .replace(/\b(?:instant(?:ly)?|tức thì)\b/gi, "ทันที")
+        .replace(/\bauto(?:matic)?\b/gi, "อัตโนมัติ")
+        .replace(/\b(?:fast|nhanh)\b/gi, "เร็ว")
+        .replace(/\b(?:seconds?|secs?|giây)\b/gi, "วินาที")
+        .replace(/\b(?:minutes?|mins?|phút)\b/gi, "นาที")
+        .replace(/\b(?:hours?|hrs?|giờ)\b/gi, "ชั่วโมง")
+        .replace(/\b(?:days?|ngày)\b/gi, "วัน")
+        .replace(/\b(?:weeks?|tuần)\b/gi, "สัปดาห์");
+    }
+    return text;
+  }
+
+  const FIELD_LABEL_MAP = {
+    username: { vi: "Tên đăng nhập", th: "ชื่อผู้ใช้" },
+    "user name": { vi: "Tên đăng nhập", th: "ชื่อผู้ใช้" },
+    email: { vi: "Email", th: "อีเมล" },
+    "e-mail": { vi: "Email", th: "อีเมล" },
+    "email address": { vi: "Địa chỉ Email", th: "ที่อยู่อีเมล" },
+    password: { vi: "Mật khẩu", th: "รหัสผ่าน" },
+    quantity: { vi: "Số lượng", th: "จำนวน" },
+    qnt: { vi: "Số lượng", th: "จำนวน" },
+    qty: { vi: "Số lượng", th: "จำนวน" },
+    serial: { vi: "Số Serial", th: "หมายเลขซีเรียล" },
+    "serial number": { vi: "Số Serial", th: "หมายเลขซีเรียล" },
+    model: { vi: "Dòng máy", th: "รุ่นเครื่อง" },
+    "device model": { vi: "Dòng máy", th: "รุ่นเครื่อง" },
+    device: { vi: "Thiết bị", th: "อุปกรณ์" },
+    account: { vi: "Tài khoản", th: "บัญชี" },
+    phone: { vi: "Số điện thoại", th: "เบอร์โทรศัพท์" },
+    "phone number": { vi: "Số điện thoại", th: "เบอร์โทรศัพท์" },
+    note: { vi: "Ghi chú", th: "หมายเหตุ" },
+    notes: { vi: "Ghi chú", th: "หมายเหตุ" },
+    comment: { vi: "Ghi chú", th: "หมายเหตุ" },
+    comments: { vi: "Ghi chú", th: "หมายเหตุ" },
+    country: { vi: "Quốc gia", th: "ประเทศ" },
+    carrier: { vi: "Nhà mạng", th: "เครือข่าย" },
+    network: { vi: "Nhà mạng", th: "เครือข่าย" },
+    server: { vi: "Máy chủ", th: "เซิร์ฟเวอร์" },
+    code: { vi: "Mã", th: "รหัส" },
+    name: { vi: "Tên", th: "ชื่อ" },
+    "full name": { vi: "Họ và tên", th: "ชื่อ-นามสกุล" },
+    "order id": { vi: "Mã đơn hàng", th: "รหัสคำสั่งซื้อ" },
+    type: { vi: "Loại", th: "ประเภท" },
+    region: { vi: "Khu vực", th: "ภูมิภาค" },
+  };
+
+  function localizeFieldName(raw, lang) {
+    const text = String(raw || "").trim();
+    if (!text) return "";
+    const code = normalizeLang(lang);
+    if (code === "en") return text;
+    const key = text.toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+    if (FIELD_LABEL_MAP[key] && FIELD_LABEL_MAP[key][code]) {
+      return FIELD_LABEL_MAP[key][code];
+    }
+    return text;
+  }
+
+  function localizeRole(raw, lang) {
+    const text = String(raw || "").trim();
+    const low = text.toLowerCase();
+    if (!low || low === "user" || low === "member" || low === "client" || low === "customer") {
+      return translate(lang, "roleUser");
+    }
+    if (low === "reseller" || low === "dealer") return translate(lang, "roleReseller");
+    if (low === "vip") return translate(lang, "roleVip");
+    if (low === "admin" || low === "administrator") return translate(lang, "roleAdmin");
+    return text;
+  }
+
+  function localizeStatus(raw, lang) {
+    const text = String(raw || "").trim();
+    if (!text) return "";
+    const low = text.toLowerCase();
+    if (/^(completed|complete|success|done|available|replied)$/.test(low)) return translate(lang, "statusCompleted");
+    if (/^(in\s*process|processing|in\s*progress|running)$/.test(low)) return translate(lang, "statusInProcess");
+    if (/^(pending|new|queued)$/.test(low)) return translate(lang, "statusPending");
+    if (/^(waiting|wait)$/.test(low)) return translate(lang, "statusWaiting");
+    if (/^(rejected|reject|denied)$/.test(low)) return translate(lang, "statusRejected");
+    if (/^(cancelled|canceled|expired)$/.test(low)) return translate(lang, "statusCancelled");
+    if (/^(refunded|refund)$/.test(low)) return translate(lang, "statusRefunded");
+    if (/^(failed|fail|error)$/.test(low)) return translate(lang, "statusFailed");
+    return text;
   }
 
   return {
@@ -1764,5 +1998,8 @@
     translate,
     localizeServerMessage,
     localizeDeliveryTime,
+    localizeFieldName,
+    localizeRole,
+    localizeStatus,
   };
 });

@@ -200,9 +200,32 @@ function localizeDelivery(raw) {
     : txt;
 }
 
+function localizeField(raw) {
+  const txt = String(raw || "").trim();
+  if (!txt) return "";
+  return I18n && typeof I18n.localizeFieldName === "function"
+    ? I18n.localizeFieldName(txt, state.lang)
+    : txt;
+}
+
+function localizeRole(raw) {
+  const txt = String(raw || "").trim();
+  return I18n && typeof I18n.localizeRole === "function"
+    ? I18n.localizeRole(txt, state.lang)
+    : txt || "User";
+}
+
+function localizeStatus(raw) {
+  const txt = String(raw || "").trim();
+  if (!txt) return "";
+  return I18n && typeof I18n.localizeStatus === "function"
+    ? I18n.localizeStatus(txt, state.lang)
+    : txt;
+}
+
 function analyzeLocalizedIdentifier(raw) {
   const res = analyzeIdentifier(raw);
-  if (state.lang !== "vi") return res;
+  if (state.lang === "en") return res;
   const out = { ...res };
   if (res.kind === "empty") {
     out.formatHint = t("idHintDefault");
@@ -812,6 +835,10 @@ function applyTranslations() {
   if ($("home")) paintHome();
   if ($("history")) paintHistory();
   if ($("settings")) paintSettings();
+  setTxt("authForgotLink", t("authForgotPassword"));
+  setTxt("regPortalTitle", t("regPortalTitle"));
+  setTxt("regPortalDesc", t("regPortalDesc"));
+  if ($("accountModal") && $("accountModal").classList.contains("on")) paintAccountModalFields(true);
   if ($("onboard") && $("onboard").classList.contains("on")) paintSlide();
   if ($("sheet") && $("sheet").classList.contains("on")) renderCatalog();
   if ($("handoff") && $("handoff").classList.contains("on") && state.handoff) showHandoff(state.handoff);
@@ -955,7 +982,7 @@ function paintSlideMenu() {
   const authed = Boolean(state.account.token && state.account.user);
   const u = state.account.user || {};
   const uname = String(u.username || "account").trim();
-  const role = String(u.role || "User").trim();
+  const role = localizeRole(String(u.role || "User").trim());
   const svcCount = state.services.length;
   const ordCount = state.liveOrders.length || state.history.length;
 
@@ -1278,16 +1305,17 @@ function resolveServiceFields(svc) {
     const primaryDevice = isPrimaryDeviceInputName(name);
     const deviceField = isDeviceField(inp);
     const imeiOnly = isImeiStrictField(inp);
+    const displayName = localizeField(name);
     const defaultPh = imeiOnly
       ? t("phEnterImei")
       : primaryDevice
         ? /^sn|serial/i.test(name) && !/imei/i.test(name)
-          ? t("phEnterField", { name })
+          ? t("phEnterField", { name: displayName })
           : t("phEnterImeiSerial")
-        : t("phEnterField", { name });
+        : t("phEnterField", { name: displayName });
     out.push({
       name,
-      label: /^qnt$/i.test(name) ? t("qntLabel") : name,
+      label: /^qnt$/i.test(name) ? t("qntLabel") : displayName,
       type: htmlType,
       placeholder: String(inp.placeholder || defaultPh),
       options,
@@ -2113,7 +2141,7 @@ function paintHome() {
   const svc = currentService();
   const priceText = formatPrice(svc.price);
 
-  $("tierPill").textContent = (user.role || "USER").toUpperCase();
+  $("tierPill").textContent = localizeRole(user.role || "User").toUpperCase();
   $("walletUserLabel").textContent = odRemain > 0.00001 ? `@${user.username} · OD +${formatCredit(odRemain)}` : `@${user.username}`;
   $("creditVal").textContent = formatCredit(bal);
   $("creditVal").classList.toggle("low", spendable <= 0);
@@ -2255,10 +2283,10 @@ function paintHome() {
     costEl.innerHTML = `<span>${escapeHtml(t("costInsufficient", { price: effectivePriceText, bal: formatCredit(spendable) }))}</span>`;
   } else if (svc.free) {
     costEl.classList.add("free");
-    costEl.innerHTML = `<span>${escapeHtml(svc.delivery || t("svcDeliveryInstant"))}</span><span>${escapeHtml(t("costFree"))}</span>`;
+    costEl.innerHTML = `<span>${escapeHtml(localizeDelivery(svc.delivery) || t("svcDeliveryInstant"))}</span><span>${escapeHtml(t("costFree"))}</span>`;
   } else {
     const remain = Math.max(0, spendable - effectiveCost);
-    costEl.innerHTML = `<span>${escapeHtml(svc.delivery || t("svcDeliveryInstant"))}</span><span>${escapeHtml(t("costAfter", { remain: formatCredit(remain) }))}</span>`;
+    costEl.innerHTML = `<span>${escapeHtml(localizeDelivery(svc.delivery) || t("svcDeliveryInstant"))}</span><span>${escapeHtml(t("costAfter", { remain: formatCredit(remain) }))}</span>`;
   }
 
   const canRun = svc.id > 0 && (isBulk ? bulkItems.length > 0 : collected.allFilled) && !insufficient;
@@ -2641,7 +2669,7 @@ function row(s) {
   const tagTxt = isDhru ? (s.serviceType === "REMOTE" ? t("svcRemoteDhru") : t("svcServerDhru")) : t("svcCheckPhp");
   return `<div class="row${sel ? " sel beam-card" : ""}" role="button" tabindex="0" data-id="${s.id}">
     <span class="ico brand-ico sm"><img class="brand-logo-img" src="${circularBrandSrc()}" ${BRAND_ONERROR} alt=""></span>
-    <span style="min-width:0"><strong class="row-title">${escapeHtml(s.name)}</strong><small class="row-meta"><span class="api-badge ${isDhru ? "dhru" : "php"}">${escapeHtml(tagTxt)}</span> · ${escapeHtml(s.delivery)}</small></span>
+    <span style="min-width:0"><strong class="row-title">${escapeHtml(s.name)}</strong><small class="row-meta"><span class="api-badge ${isDhru ? "dhru" : "php"}">${escapeHtml(tagTxt)}</span> · ${escapeHtml(localizeDelivery(s.delivery) || t("svcDeliveryInstant"))}</small></span>
     <span class="row-right">
       <button type="button" class="fav-star-btn${fav ? " on" : ""}" data-fav-id="${s.id}" aria-label="${escapeHtml(t(fav ? "favRemoveAria" : "favAddAria"))}" title="${escapeHtml(t(fav ? "favRemoveAria" : "favAddAria"))}">${fav ? ICONS.starFilled : ICONS.starOutline}</button>
       <span class="price${s.free ? " free" : " paid"}">${priceTxt}</span>
@@ -2807,7 +2835,7 @@ function renderResultView(h) {
     <div class="txn-strip">
       <div class="txn-col"><small>${escapeHtml(t("resOrder"))}</small><b>${h.orderId ? "#" + escapeHtml(h.orderId) : escapeHtml(t("resLocal"))}</b></div>
       <div class="txn-col"><small>${escapeHtml(t("resDeducted"))}</small><b style="color:${chargedVal > 0 ? "var(--orange)" : "var(--green)"}">${chargedLabel}</b></div>
-      <div class="txn-col"><small>${escapeHtml(t("resStatus"))}</small><b>${escapeHtml(h.orderStatus || (hasReport ? t("resCompleted") : t("resProcessing")))}</b></div>
+      <div class="txn-col"><small>${escapeHtml(t("resStatus"))}</small><b>${escapeHtml(localizeStatus(h.orderStatus) || (hasReport ? t("resCompleted") : t("resProcessing")))}</b></div>
       <div class="txn-col" style="text-align:right"><small>${escapeHtml(t("resCreditLeft"))}</small><b style="color:var(--green)">${balLabel}</b></div>
     </div>`;
 
@@ -2964,9 +2992,9 @@ function renderResultView(h) {
         {
           key: h.orderId ? `${t("resOrder")} #${h.orderId}` : t("stepReport"),
           value: isRejected
-            ? t("resRejectedRefunded", { status: h.orderStatus || "Rejected" })
+            ? t("resRejectedRefunded", { status: localizeStatus(h.orderStatus) || t("statusRejected") })
             : h.orderId
-              ? t("resCheckReport", { status: h.orderStatus || t("statusInProcess") })
+              ? t("resCheckReport", { status: localizeStatus(h.orderStatus) || t("statusInProcess") })
               : t("resWaitReport"),
           tone: isRejected ? "bad" : "neutral",
         },
@@ -3192,9 +3220,9 @@ function paintHistory() {
         if (parsed.verdict.tone === "clear") badgeHtml = `<span style="color:var(--green);font-weight:700;font-size:12px">${escapeHtml(t("badgeClear"))}</span>`;
         else if (parsed.verdict.tone === "alert") badgeHtml = `<span style="color:var(--red);font-weight:700;font-size:12px">${escapeHtml(t("badgeAlert"))}</span>`;
       } else if (/reject|cancel|fail/.test(stLower)) {
-        badgeHtml = `<span style="color:var(--red);font-weight:700;font-size:12px">${escapeHtml(h.orderStatus)}</span>`;
+        badgeHtml = `<span style="color:var(--red);font-weight:700;font-size:12px">${escapeHtml(localizeStatus(h.orderStatus))}</span>`;
       } else if (h.orderId && !h.report) {
-        badgeHtml = `<span class="muted">${escapeHtml(h.orderStatus || t("statusInProcess"))}</span>`;
+        badgeHtml = `<span class="muted">${escapeHtml(localizeStatus(h.orderStatus) || t("statusInProcess"))}</span>`;
       }
 
       const priceVal = Number(h.price || 0);
@@ -3248,7 +3276,7 @@ function paintSettings() {
     $("accIco").classList.add("green");
     $("accTitle").textContent = user.username;
     $("accSub").textContent = t("setSignedInSub", {
-      role: user.role || "User",
+      role: localizeRole(user.role || "User"),
       host: state.account.serverBase.replace(/^https?:\/\//, ""),
     });
     $("accBadge").textContent = formatCredit(userBalanceNum());
@@ -4035,7 +4063,7 @@ function paintAccountModalFields(preserveEditing = false) {
     ? `${formatCredit(userBalanceNum())} · OD ${formatCredit(od)}`
     : formatCredit(userBalanceNum());
   $("accUser").textContent = u.username || "-";
-  $("accRole").textContent = u.role || "User";
+  $("accRole").textContent = localizeRole(u.role || "User");
   $("accBalance").textContent = balText;
   $("accSvcCount").textContent = t("servicesCount", { count: state.services.length });
 
