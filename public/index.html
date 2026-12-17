@@ -493,14 +493,20 @@
                 <label class="acct-api-lbl" id="accLblPhpKey" for="accPhpKeyInput">PHP API</label>
                 <input class="acct-api-input" id="accPhpKeyInput" type="text" readonly tabindex="-1" aria-readonly="true" placeholder="Auto-synced PHP API key" autocomplete="off" spellcheck="false">
               </div>
-              <button type="button" class="acct-key-chg-btn" id="accPhpChangeBtn" aria-label="Change PHP API key" title="Change key"></button>
+              <div class="acct-api-btns">
+                <button type="button" class="acct-key-chg-btn acct-key-copy-btn" id="accPhpCopyBtn" aria-label="Copy PHP API key" title="Copy"></button>
+                <button type="button" class="acct-key-chg-btn" id="accPhpChangeBtn" aria-label="Change PHP API key" title="Change key"></button>
+              </div>
             </div>
             <div class="acct-api-row" id="accDhruRow">
               <div class="acct-api-info">
                 <label class="acct-api-lbl" id="accLblDhruKey" for="accDhruKeyInput">DHRU API</label>
                 <input class="acct-api-input" id="accDhruKeyInput" type="text" readonly tabindex="-1" aria-readonly="true" placeholder="Auto-synced DHRU API key" autocomplete="off" spellcheck="false">
               </div>
-              <button type="button" class="acct-key-chg-btn" id="accDhruChangeBtn" aria-label="Change DHRU API key" title="Change key"></button>
+              <div class="acct-api-btns">
+                <button type="button" class="acct-key-chg-btn acct-key-copy-btn" id="accDhruCopyBtn" aria-label="Copy DHRU API key" title="Copy"></button>
+                <button type="button" class="acct-key-chg-btn" id="accDhruChangeBtn" aria-label="Change DHRU API key" title="Change key"></button>
+              </div>
             </div>
           </div>
           <div class="acct-api-actions" id="accApiActionBar" hidden>

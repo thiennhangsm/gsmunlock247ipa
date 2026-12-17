@@ -4009,6 +4009,24 @@ function setAccountKeyEditMode(target) {
   }
 }
 
+function detectAccountApiMode(u, phpKey, dhruKey) {
+  const hasPhpKey = Boolean(phpKey);
+  const hasDhruKey = Boolean(dhruKey);
+  const hasPhpSvc = state.services.some((s) => s.apiSource !== "dhru" && s.apiSource !== "desktop-server");
+  const hasDhruSvc = state.services.some((s) => s.apiSource === "dhru" || s.apiSource === "desktop-server");
+  // If both keys are identical (e.g. DHRU Fusion returns same key in api_key & dhru_api_key)
+  // or account only uses DHRU services, display ONLY DHRU API.
+  if (hasDhruKey && (!hasPhpKey || phpKey === dhruKey || (hasDhruSvc && !hasPhpSvc))) {
+    return "dhru";
+  }
+  if (hasPhpKey && (!hasDhruKey || (hasPhpSvc && !hasDhruSvc))) {
+    return "php";
+  }
+  if (hasDhruSvc && !hasPhpSvc) return "dhru";
+  if (hasPhpSvc && !hasDhruSvc) return "php";
+  return "both";
+}
+
 function paintAccountModalFields(preserveEditing = false) {
   const u = state.account.user;
   if (!u) return;
@@ -4020,11 +4038,34 @@ function paintAccountModalFields(preserveEditing = false) {
   $("accRole").textContent = u.role || "User";
   $("accBalance").textContent = balText;
   $("accSvcCount").textContent = t("servicesCount", { count: state.services.length });
+
+  const phpKey = String(state.account.phpApiKey || u.php_api_key || u.api_key || "").trim();
+  const dhruKey = String(state.account.dhruApiKey || u.dhru_api_key || "").trim();
+  const keyMode = detectAccountApiMode(u, phpKey, dhruKey);
+
   if ($("accPhpKeyInput") && !(preserveEditing && activeKeyEditTarget === "php")) {
-    $("accPhpKeyInput").value = state.account.phpApiKey || u.php_api_key || u.api_key || "";
+    $("accPhpKeyInput").value = phpKey;
   }
   if ($("accDhruKeyInput") && !(preserveEditing && activeKeyEditTarget === "dhru")) {
-    $("accDhruKeyInput").value = state.account.dhruApiKey || u.dhru_api_key || "";
+    $("accDhruKeyInput").value = dhruKey;
+  }
+  if ($("accPhpRow")) $("accPhpRow").hidden = keyMode === "dhru";
+  if ($("accDhruRow")) $("accDhruRow").hidden = keyMode === "php";
+  if ($("accApiSummary")) {
+    $("accApiSummary").textContent =
+      keyMode === "dhru"
+        ? t("accLblDhruKey")
+        : keyMode === "php"
+          ? t("accLblPhpKey")
+          : t("accApiSummary");
+  }
+  if ($("accPhpCopyBtn")) {
+    $("accPhpCopyBtn").innerHTML = ICONS.copy;
+    $("accPhpCopyBtn").hidden = !phpKey;
+  }
+  if ($("accDhruCopyBtn")) {
+    $("accDhruCopyBtn").innerHTML = ICONS.copy;
+    $("accDhruCopyBtn").hidden = !dhruKey;
   }
   if ($("delModalDesc")) {
     $("delModalDesc").textContent = t("delModalDesc", { user: u.username || "account" });
@@ -5672,6 +5713,18 @@ $("refreshWalletBtn").onclick = $("accountRefreshBtn").onclick = async () => {
 };
 
 $("accountLogoutBtn").onclick = () => performSignOutAndWipe(false);
+if ($("accPhpCopyBtn")) {
+  $("accPhpCopyBtn").onclick = () => {
+    const val = ($("accPhpKeyInput") && $("accPhpKeyInput").value.trim()) || "";
+    if (val) copyDepositValue(val);
+  };
+}
+if ($("accDhruCopyBtn")) {
+  $("accDhruCopyBtn").onclick = () => {
+    const val = ($("accDhruKeyInput") && $("accDhruKeyInput").value.trim()) || "";
+    if (val) copyDepositValue(val);
+  };
+}
 if ($("accPhpChangeBtn")) {
   $("accPhpChangeBtn").onclick = () => {
     if (activeKeyEditTarget === "php") {
