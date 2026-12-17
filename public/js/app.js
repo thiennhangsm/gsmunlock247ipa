@@ -117,6 +117,8 @@ const ICONS = {
   globe: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>`,
   wallet: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19"/><path d="M15.5 14.2h3"/></svg>`,
   bell: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+  starOutline: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.6 12 17.5 6.2 20.6 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"/></svg>`,
+  starFilled: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.6 12 17.5 6.2 20.6 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"/></svg>`,
 };
 
 const STORAGE_KEY = "gsmunlock247_v1";
@@ -124,6 +126,8 @@ const STORAGE_KEY = "gsmunlock247_v1";
 const state = {
   services: [],
   groups: [],
+  favoritesByUser: {},
+  accountCacheByUser: {},
   source: "Live group catalog from www.gsmunlock247.com",
   serviceId: 0,
   catFilter: "all",
@@ -326,6 +330,8 @@ function load() {
       privacy: raw.privacy !== false,
       services: Array.isArray(raw.services) ? raw.services : [],
       groups: Array.isArray(raw.groups) ? raw.groups : [],
+      favoritesByUser: raw.favoritesByUser && typeof raw.favoritesByUser === "object" ? raw.favoritesByUser : {},
+      accountCacheByUser: raw.accountCacheByUser && typeof raw.accountCacheByUser === "object" ? raw.accountCacheByUser : {},
       notifications: Array.isArray(raw.notifications) ? raw.notifications : [],
       readNotifIds: Array.isArray(raw.readNotifIds) ? raw.readNotifIds.map(String) : [],
       account: {
@@ -357,6 +363,8 @@ function save() {
       privacy: state.privacy,
       services: state.services,
       groups: state.groups,
+      favoritesByUser: state.favoritesByUser || {},
+      accountCacheByUser: state.accountCacheByUser || {},
       notifications: (state.notifications || []).slice(0, 50),
       readNotifIds: (state.readNotifIds || []).slice(-200),
       account: {
@@ -403,6 +411,173 @@ function setKicker(id, val) {
   if (el) el.innerHTML = `<b>◆</b> ${escapeHtml(val)}`;
 }
 
+function currentFavUserKey() {
+  const uname = state.account && state.account.user && state.account.user.username;
+  return uname ? String(uname).trim().toLowerCase() : "_guest";
+}
+
+function getFavoriteIds() {
+  const map = state.favoritesByUser || {};
+  const list = map[currentFavUserKey()];
+  if (!Array.isArray(list)) return [];
+  return [...new Set(list.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0))];
+}
+
+function isFavoriteService(id) {
+  const num = Number(id);
+  return num > 0 && getFavoriteIds().includes(num);
+}
+
+function toggleFavoriteService(id) {
+  const num = Number(id);
+  if (!Number.isFinite(num) || num <= 0) return false;
+  if (!state.favoritesByUser || typeof state.favoritesByUser !== "object") {
+    state.favoritesByUser = {};
+  }
+  const key = currentFavUserKey();
+  const cur = getFavoriteIds();
+  const idx = cur.indexOf(num);
+  let added = false;
+  if (idx >= 0) {
+    cur.splice(idx, 1);
+  } else {
+    cur.unshift(num);
+    added = true;
+  }
+  state.favoritesByUser[key] = cur.slice(0, 80);
+  save();
+  showToast(t(added ? "favSavedToast" : "favRemovedToast"));
+  renderHomeFavorites();
+  if ($("sheet") && $("sheet").classList.contains("on")) {
+    renderCatalog();
+  }
+  return added;
+}
+
+function cacheAccountCatalogSnapshot() {
+  const key = currentFavUserKey();
+  if (!key || key === "_guest" || !Array.isArray(state.services) || !state.services.length) return;
+  if (!state.accountCacheByUser || typeof state.accountCacheByUser !== "object") {
+    state.accountCacheByUser = {};
+  }
+  state.accountCacheByUser[key] = {
+    serviceId: Number(state.serviceId || 0),
+    updatedAt: Date.now(),
+    services: state.services.slice(0, 1200),
+    groups: (state.groups || []).slice(0, 300),
+  };
+  // Keep at most 4 cached accounts to stay safely within localStorage quota
+  const keys = Object.keys(state.accountCacheByUser);
+  if (keys.length > 4) {
+    keys
+      .sort((a, b) => Number(state.accountCacheByUser[a]?.updatedAt || 0) - Number(state.accountCacheByUser[b]?.updatedAt || 0))
+      .slice(0, keys.length - 4)
+      .forEach((oldKey) => delete state.accountCacheByUser[oldKey]);
+  }
+}
+
+function restoreAccountCatalogCache() {
+  const key = currentFavUserKey();
+  if (!key || key === "_guest") return false;
+  const cached = state.accountCacheByUser && state.accountCacheByUser[key];
+  if (!cached || !Array.isArray(cached.services) || !cached.services.length) return false;
+  if (!state.services.length) {
+    state.services = cached.services;
+    state.groups = Array.isArray(cached.groups) ? cached.groups : [];
+  }
+  if (!state.serviceId || !state.services.some((s) => Number(s.id) === Number(state.serviceId))) {
+    const favIds = getFavoriteIds();
+    const prefFav = favIds.find((fid) => state.services.some((s) => Number(s.id) === Number(fid)));
+    const cachedId = Number(cached.serviceId || 0);
+    if (prefFav) {
+      state.serviceId = prefFav;
+    } else if (cachedId && state.services.some((s) => Number(s.id) === cachedId)) {
+      state.serviceId = cachedId;
+    } else if (state.services.length) {
+      state.serviceId = Number(state.services[0].id);
+    }
+  }
+  return true;
+}
+
+function renderHomeFavorites() {
+  const strip = $("favStrip");
+  if (!strip) return;
+  const map = allServicesMap();
+  const favServices = getFavoriteIds()
+    .map((id) => map.get(Number(id)))
+    .filter(Boolean);
+  if (!favServices.length) {
+    strip.hidden = true;
+    strip.innerHTML = "";
+    return;
+  }
+  strip.hidden = false;
+  strip.innerHTML = favServices
+    .map((s) => {
+      const on = Number(s.id) === Number(state.serviceId);
+      return `<button type="button" class="fav-chip${on ? " on" : ""}" data-fav-pick="${s.id}" title="${escapeHtml(s.name)}">
+        <span class="fav-chip-star" aria-hidden="true">★</span>
+        <span class="fav-chip-name">${escapeHtml(s.name)}</span>
+        <span class="fav-chip-price">${formatPrice(s.price)}</span>
+      </button>`;
+    })
+    .join("");
+  strip.querySelectorAll("[data-fav-pick]").forEach((btn) => {
+    btn.onclick = () => {
+      state.serviceId = Number(btn.dataset.favPick);
+      save();
+      paintHome();
+    };
+  });
+}
+
+const SUPPORTED_LANGS = [
+  ["en", "English", "EN"],
+  ["vi", "Tiếng Việt", "VI"],
+  ["th", "ภาษาไทย", "TH"],
+];
+
+function closeLangMenus() {
+  [
+    ["authLangBtn", "authLangMenu"],
+    ["homeLangBtn", "homeLangMenu"],
+    ["drawerLangBtn", "drawerLangMenu"],
+  ].forEach(([btnId, menuId]) => {
+    if ($(menuId)) $(menuId).hidden = true;
+    if ($(btnId)) $(btnId).setAttribute("aria-expanded", "false");
+  });
+}
+
+function toggleLangMenu(btnId, menuId) {
+  const menu = $(menuId);
+  const btn = $(btnId);
+  if (!menu || !btn) return;
+  const willOpen = menu.hidden;
+  closeLangMenus();
+  menu.hidden = !willOpen;
+  btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+}
+
+function renderLangMenuInto(menuEl, activeLang) {
+  if (!menuEl || !I18n) return;
+  menuEl.innerHTML = SUPPORTED_LANGS.map(([code, label, shortCode]) => {
+    const on = code === activeLang;
+    return `<button type="button" class="lang-menu-opt${on ? " on" : ""}" data-lang="${code}" role="menuitemradio" aria-checked="${on ? "true" : "false"}">
+      ${I18n.flagBadge(code, 18)}
+      <span>${escapeHtml(label)}</span>
+      <span class="lang-code">${shortCode}</span>
+    </button>`;
+  }).join("");
+  menuEl.querySelectorAll("[data-lang]").forEach((opt) => {
+    opt.onclick = (e) => {
+      e.stopPropagation();
+      closeLangMenus();
+      setLanguage(opt.dataset.lang);
+    };
+  });
+}
+
 function paintLanguageControls() {
   if (!I18n) return;
   const lang = I18n.normalizeLang(state.lang);
@@ -410,20 +585,25 @@ function paintLanguageControls() {
 
   const topBtn = $("authLangBtn");
   if (topBtn) {
-    topBtn.innerHTML = `${I18n.flagBadge(lang, 18)}<span>${escapeHtml(t("langShort"))}</span>`;
+    topBtn.innerHTML = `${I18n.flagBadge(lang, 18)}<span>${escapeHtml(t("langShort"))}</span><span class="lang-chip-caret" aria-hidden="true">▾</span>`;
     topBtn.setAttribute("aria-label", t("switchLangAria"));
     topBtn.setAttribute("title", t("langName"));
   }
-
-  if ($("drawerFlagEn")) $("drawerFlagEn").innerHTML = I18n.flagBadge("en", 16);
-  if ($("drawerFlagVi")) $("drawerFlagVi").innerHTML = I18n.flagBadge("vi", 16);
-  if ($("drawerLangSeg")) {
-    $("drawerLangSeg").querySelectorAll("[data-lang]").forEach((btn) => {
-      const on = btn.dataset.lang === lang;
-      btn.classList.toggle("on", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+  const homeBtn = $("homeLangBtn");
+  if (homeBtn) {
+    homeBtn.innerHTML = I18n.flagBadge(lang, 20);
+    homeBtn.setAttribute("aria-label", t("switchLangAria"));
+    homeBtn.setAttribute("title", t("langName"));
   }
+  const drawerBtn = $("drawerLangBtn");
+  if (drawerBtn) {
+    drawerBtn.innerHTML = `${I18n.flagBadge(lang, 17)}<span>${escapeHtml(t("langShort"))}</span><span class="lang-chip-caret" aria-hidden="true">▾</span>`;
+    drawerBtn.setAttribute("aria-label", t("switchLangAria"));
+    drawerBtn.setAttribute("title", t("langName"));
+  }
+  renderLangMenuInto($("authLangMenu"), lang);
+  renderLangMenuInto($("homeLangMenu"), lang);
+  renderLangMenuInto($("drawerLangMenu"), lang);
 }
 
 function applyTranslations() {
@@ -1643,8 +1823,13 @@ async function syncUserProfileAndServices(opts = {}) {
         state.serviceId = 0;
         state.fieldValues = {};
       } else if (!state.services.some((s) => Number(s.id) === Number(state.serviceId))) {
-        state.serviceId = Number(state.services[0].id);
+        const favIds = getFavoriteIds();
+        const firstFav = favIds.find((fid) => state.services.some((s) => Number(s.id) === Number(fid)));
+        state.serviceId = firstFav ? Number(firstFav) : Number(state.services[0].id);
       }
+      cacheAccountCatalogSnapshot();
+    } else if (updatedUser && !state.services.length) {
+      restoreAccountCatalogCache();
     }
 
     if (opts.requireServices && !freshCatalog && !state.services.length) {
@@ -1962,6 +2147,7 @@ function paintHome() {
     : `<span class="price-sub">${escapeHtml(t("btnSelect"))} ${ICONS.chevronDown}</span>`;
   $("svcPrice").classList.toggle("free", hasService && svc.free);
   $("svcPrice").classList.toggle("paid", hasService && !svc.free);
+  renderHomeFavorites();
 
   const svcIcoEl = $("svcIco");
   if (svcIcoEl) {
@@ -2330,7 +2516,11 @@ function renderCatalog() {
   const hasPhp = allList.some((s) => s.apiSource !== "dhru" && s.apiSource !== "desktop-server");
   const hasDhru = allList.some((s) => s.apiSource === "dhru" || s.apiSource === "desktop-server");
 
-  const cats = [["all", t("catAll")]];
+  const favIds = getFavoriteIds();
+  const favListAll = favIds.map((id) => map.get(Number(id))).filter(Boolean);
+  const favTabLabel = favListAll.length ? `${t("catFavorites")} (${favListAll.length})` : t("catFavorites");
+
+  const cats = [["all", t("catAll")], ["favorites", favTabLabel]];
   if (hasPhp && hasDhru) {
     cats.push(["check_php", t("catCheckPhp")]);
     cats.push(["server_dhru", t("catServerDhru")]);
@@ -2366,7 +2556,14 @@ function renderCatalog() {
     !q || (groupLabel + " " + s.name + " " + s.delivery + " " + serviceChannelLabel(s)).toLowerCase().includes(q);
 
   let html = "";
-  if (state.catFilter === "free") {
+  if (state.catFilter === "favorites") {
+    const favFiltered = favListAll.filter((s) => matchSearch(s, s.group || ""));
+    if (favFiltered.length) {
+      html += `<div class="group-label">${escapeHtml(t("lblFavoriteServices"))}</div>` + favFiltered.map(row).join("");
+    } else if (!q) {
+      html = `<p class="muted" style="padding:22px 6px;text-align:center">${escapeHtml(t("favEmptyHint"))}</p>`;
+    }
+  } else if (state.catFilter === "free") {
     const freeList = allList.filter((s) => s.free && matchSearch(s));
     if (freeList.length) html += `<div class="group-label">${escapeHtml(t("lblFreeServices"))}</div>` + freeList.map(row).join("");
   } else if (state.catFilter === "check_php" || state.catFilter === "server_dhru") {
@@ -2411,26 +2608,46 @@ function renderCatalog() {
     };
   }
 
+  $("catalog").querySelectorAll("[data-fav-id]").forEach((starBtn) => {
+    starBtn.onclick = (e) => {
+      e.stopPropagation();
+      toggleFavoriteService(Number(starBtn.dataset.favId));
+    };
+  });
+
   $("catalog").querySelectorAll("[data-id]").forEach((btn) => {
-    btn.onclick = () => {
+    const selectRow = () => {
       state.serviceId = Number(btn.dataset.id);
+      cacheAccountCatalogSnapshot();
       save();
       $("sheet").classList.remove("on");
       paintHome();
+    };
+    btn.onclick = selectRow;
+    btn.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectRow();
+      }
     };
   });
 }
 
 function row(s) {
   const sel = Number(s.id) === Number(state.serviceId);
+  const fav = isFavoriteService(s.id);
   const priceTxt = formatPrice(s.price);
   const isDhru = s.apiSource === "dhru" || s.apiSource === "desktop-server";
   const tagTxt = isDhru ? (s.serviceType === "REMOTE" ? t("svcRemoteDhru") : t("svcServerDhru")) : t("svcCheckPhp");
-  return `<button type="button" class="row${sel ? " sel beam-card" : ""}" data-id="${s.id}">
+  return `<div class="row${sel ? " sel beam-card" : ""}" role="button" tabindex="0" data-id="${s.id}">
     <span class="ico brand-ico sm"><img class="brand-logo-img" src="${circularBrandSrc()}" ${BRAND_ONERROR} alt=""></span>
     <span style="min-width:0"><strong class="row-title">${escapeHtml(s.name)}</strong><small class="row-meta"><span class="api-badge ${isDhru ? "dhru" : "php"}">${escapeHtml(tagTxt)}</span> · ${escapeHtml(s.delivery)}</small></span>
-    <span class="row-right"><span class="price${s.free ? " free" : " paid"}">${priceTxt}</span><span class="radio">${sel ? ICONS.check : ""}</span></span>
-  </button>`;
+    <span class="row-right">
+      <button type="button" class="fav-star-btn${fav ? " on" : ""}" data-fav-id="${s.id}" aria-label="${escapeHtml(t(fav ? "favRemoveAria" : "favAddAria"))}" title="${escapeHtml(t(fav ? "favRemoveAria" : "favAddAria"))}">${fav ? ICONS.starFilled : ICONS.starOutline}</button>
+      <span class="price${s.free ? " free" : " paid"}">${priceTxt}</span>
+      <span class="radio">${sel ? ICONS.check : ""}</span>
+    </span>
+  </div>`;
 }
 
 /* ---------------- Result View & Live Polling ---------------- */
@@ -2439,7 +2656,7 @@ function relativeTime(ts) {
   if (diff < 60) return t("timeJustNow");
   if (diff < 3600) return t("timeMinAgo", { m: Math.floor(diff / 60) });
   if (diff < 86400) return t("timeHourAgo", { h: Math.floor(diff / 3600) });
-  return new Date(ts).toLocaleDateString(state.lang === "vi" ? "vi-VN" : "en-US");
+  return new Date(ts).toLocaleDateString(state.lang === "vi" ? "vi-VN" : state.lang === "th" ? "th-TH" : "en-US");
 }
 
 function isOrderTerminal(h) {
@@ -3047,12 +3264,13 @@ function paintSettings() {
   paintAllUserAvatars();
 
   if ($("installAppCard")) $("installAppCard").hidden = isNativeAppRuntime();
-  $("installCardSub").textContent = t(getDeferredInstallPrompt() ? "setInstantAppSubReady" : "setInstantAppSubDefault");
+  if ($("installCardSub")) $("installCardSub").textContent = t(getDeferredInstallPrompt() ? "setInstantAppSubReady" : "setInstantAppSubDefault");
 
   if ($("setLangList") && I18n) {
     const langModes = [
       ["en", "English", t("langEnSub")],
       ["vi", t("langViTitle"), t("langViSub")],
+      ["th", t("langThTitle"), t("langThSub")],
     ];
     $("setLangList").innerHTML = langModes
       .map(
@@ -5027,19 +5245,28 @@ function toggleAppTheme() {
 if ($("authThemeBtn")) $("authThemeBtn").onclick = toggleAppTheme;
 if ($("quickTheme")) $("quickTheme").onclick = toggleAppTheme;
 if ($("authLangBtn")) {
-  $("authLangBtn").onclick = () => {
-    setLanguage(state.lang === "vi" ? "en" : "vi");
+  $("authLangBtn").onclick = (e) => {
+    e.stopPropagation();
+    toggleLangMenu("authLangBtn", "authLangMenu");
   };
 }
-if ($("drawerLangSeg")) {
-  $("drawerLangSeg")
-    .querySelectorAll("[data-lang]")
-    .forEach((btn) => {
-      btn.onclick = () => {
-        setLanguage(btn.dataset.lang);
-      };
-    });
+if ($("homeLangBtn")) {
+  $("homeLangBtn").onclick = (e) => {
+    e.stopPropagation();
+    toggleLangMenu("homeLangBtn", "homeLangMenu");
+  };
 }
+if ($("drawerLangBtn")) {
+  $("drawerLangBtn").onclick = (e) => {
+    e.stopPropagation();
+    toggleLangMenu("drawerLangBtn", "drawerLangMenu");
+  };
+}
+document.addEventListener("click", (e) => {
+  if (!e.target || !e.target.closest || !e.target.closest(".lang-picker-wrap")) {
+    closeLangMenus();
+  }
+});
 
 if ($("authTourBtn")) {
   $("authTourBtn").onclick = () => {

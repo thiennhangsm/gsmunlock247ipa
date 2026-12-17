@@ -4,15 +4,18 @@ const fs = require("node:fs");
 const path = require("node:path");
 const I18n = require("../public/js/i18n");
 
-test("EN and VI translation dictionaries have identical keys and non-empty strings", () => {
+test("EN, VI, and TH translation dictionaries have identical keys and non-empty strings", () => {
   const enKeys = Object.keys(I18n.DICT.en).sort();
   const viKeys = Object.keys(I18n.DICT.vi).sort();
+  const thKeys = Object.keys(I18n.DICT.th).sort();
   assert.deepEqual(enKeys, viKeys);
+  assert.deepEqual(enKeys, thKeys);
   assert.ok(enKeys.length >= 250, "Expected comprehensive dictionary coverage");
 
   for (const key of enKeys) {
     assert.ok(String(I18n.DICT.en[key]).trim().length > 0, `Empty EN string for key: ${key}`);
     assert.ok(String(I18n.DICT.vi[key]).trim().length > 0, `Empty VI string for key: ${key}`);
+    assert.ok(String(I18n.DICT.th[key]).trim().length > 0, `Empty TH string for key: ${key}`);
   }
 });
 
@@ -73,12 +76,16 @@ test("Every static t(...) key referenced in app.js exists in EN and VI dictionar
 test("flagBadge renders circular vector SVG flags and translate interpolates placeholders", () => {
   const enFlag = I18n.flagBadge("en", 18);
   const viFlag = I18n.flagBadge("vi", 16);
+  const thFlag = I18n.flagBadge("th", 16);
   assert.match(enFlag, /<span class="flag-circle flag-en"[^>]*><svg /);
   assert.match(viFlag, /<span class="flag-circle flag-vi"[^>]*><svg /);
+  assert.match(thFlag, /<span class="flag-circle flag-th"[^>]*><svg /);
   assert.equal(enFlag.includes("clipPath"), false);
   assert.equal(viFlag.includes("clipPath"), false);
+  assert.equal(thFlag.includes("clipPath"), false);
 
   assert.equal(I18n.normalizeLang("vi-VN"), "vi");
+  assert.equal(I18n.normalizeLang("th-TH"), "th");
   assert.equal(I18n.normalizeLang("en-US"), "en");
   assert.equal(I18n.translate("vi", "toastOrderPlacedPaid", { id: 535, price: "$0.10" }), "Đã đặt đơn #535 · -$0.10");
   assert.equal(I18n.translate("en", "toastOrderPlacedPaid", { id: 535, price: "$0.10" }), "Order #535 placed · -$0.10");
@@ -95,7 +102,10 @@ test("Menu renames and language switchers exist in index.html and sw.js caches i
   assert.equal(html.includes("IMEI / Serial Utility"), false);
   assert.equal(html.includes("App Icon / Install"), false);
   assert.match(html, /id="authLangBtn"/);
+  assert.match(html, /id="authLangMenu"/);
+  assert.match(html, /id="homeLangBtn"/);
   assert.match(html, /id="drawerLangSeg"/);
+  assert.match(html, /id="favStrip"/);
   assert.match(html, /id="setLangList"/);
   assert.match(sw, /\/js\/i18n\.js/);
 });

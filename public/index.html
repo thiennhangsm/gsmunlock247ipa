@@ -36,7 +36,10 @@
       <button type="button" class="icon-btn menu-btn" id="authMenuBtn" aria-label="Open menu"></button>
       <span class="top-cam-spacer" aria-hidden="true"></span>
       <div class="top-right-group">
-        <button type="button" class="lang-chip-btn" id="authLangBtn" aria-label="Switch language (EN / VI)"></button>
+        <div class="lang-picker-wrap" id="authLangWrap">
+          <button type="button" class="lang-chip-btn" id="authLangBtn" aria-haspopup="true" aria-expanded="false" aria-label="Switch language (EN / VI / TH)"></button>
+          <div class="lang-menu-pop" id="authLangMenu" role="menu" hidden></div>
+        </div>
         <button type="button" class="icon-btn" id="authThemeBtn" aria-label="Appearance"></button>
       </div>
     </div>
@@ -177,6 +180,10 @@
         <span class="home-brand-title">GsmUnlock<span class="brand-accent">247</span></span>
       </div>
       <div class="home-top-right">
+        <div class="lang-picker-wrap" id="homeLangWrap">
+          <button type="button" class="lang-chip-btn icon-only" id="homeLangBtn" aria-haspopup="true" aria-expanded="false" aria-label="Switch language (EN / VI / TH)"></button>
+          <div class="lang-menu-pop" id="homeLangMenu" role="menu" hidden></div>
+        </div>
         <button type="button" class="icon-btn notif-bell-btn" id="homeNotifBtn" aria-label="Notifications" title="Notifications">
           <span class="notif-bell-ico" id="homeNotifIco" aria-hidden="true"></span>
           <span class="notif-badge" id="notifBadge" hidden>0</span>
@@ -238,6 +245,7 @@
           <span class="svc-info"><strong id="svcName">Loading services...</strong><small id="svcBlurb"></small></span>
           <span class="price" id="svcPrice"><span class="price-tag">$0.00</span><span class="price-sub">CHANGE</span></span>
         </button>
+        <div class="fav-strip" id="favStrip" hidden></div>
 
         <div class="split" id="mediaScanRow">
           <button type="button" id="camBtn" class="media-btn"></button>
@@ -758,10 +766,10 @@
       <div class="drawer-group">
         <div class="drawer-item drawer-lang-row" role="group" aria-label="Language">
           <span class="drawer-ico teal" id="drawerLangIco"></span>
-          <span class="drawer-txt"><strong id="drawerLangTitle">Language</strong><small id="drawerLangSub">English · Tiếng Việt</small></span>
-          <div class="lang-seg-pill" id="drawerLangSeg">
-            <button type="button" class="lang-opt on" data-lang="en" aria-pressed="true"><span class="lang-opt-ico" id="drawerFlagEn"></span><span>EN</span></button>
-            <button type="button" class="lang-opt" data-lang="vi" aria-pressed="false"><span class="lang-opt-ico" id="drawerFlagVi"></span><span>VI</span></button>
+          <span class="drawer-txt"><strong id="drawerLangTitle">Language</strong><small id="drawerLangSub">EN · VI · TH</small></span>
+          <div class="lang-picker-wrap drawer-lang-wrap" id="drawerLangSeg">
+            <button type="button" class="lang-chip-btn compact" id="drawerLangBtn" aria-haspopup="true" aria-expanded="false" aria-label="Switch language (EN / VI / TH)"></button>
+            <div class="lang-menu-pop drawer-lang-pop" id="drawerLangMenu" role="menu" hidden></div>
           </div>
         </div>
         <button type="button" class="drawer-item" id="drawerThemeBtn">
